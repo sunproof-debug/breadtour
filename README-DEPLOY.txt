@@ -1,5 +1,5 @@
 ﻿원도심 빵지순례 – 인터넷에 올리기 (외부 접속)
-(v5.0)
+(v5.5)
 
 이 폴더를 그대로 무료 정적 호스팅에 올리면 친구나 휴대폰(데이터)에서도 접속할 수 있어요.
 
@@ -20,13 +20,13 @@
    - 이 키는 누구나 볼 수 있지만 등록한 주소에서만 동작해요.
 
 4) 주소 나누기
-   - 브이월드 만화 모드: https://이름.netlify.app/vworld-v5.0.html
-   - 브이월드 실사 모드: https://이름.netlify.app/vworld-real-v5.0.html
-   - 기본 버전(키 없이 됨): https://이름.netlify.app/ (또는 /index-v5.0.html — 같은 페이지)
+   - 브이월드 만화 모드: https://이름.netlify.app/vworld-v5.5.html
+   - 브이월드 실사 모드: https://이름.netlify.app/vworld-real-v5.5.html
+   - 기본 버전(키 없이 됨): https://이름.netlify.app/ (또는 /index-v5.5.html — 같은 페이지)
    - 🎨 가게 꾸미기(가게 사장님 전용): https://이름.netlify.app/owner.html — 관리자에게 받은 가게 아이디·비밀번호로 로그인해요. 로그인 서버가 있어야 써요(아래 ☁️, README의 '🎨 가게 꾸미기')
 
 ★ 인증키 없이 브이월드 건물로 보여 주기 (2·3번 대신)
-   - 키가 있는 PC에서 vworld-v5.0.html 을 열고, 건물이 다 뜨면 🛰️ 브이월드 > 📦 건물 파일로 저장 을 눌러요.
+   - 키가 있는 PC에서 vworld-v5.5.html 을 열고, 건물이 다 뜨면 🛰️ 브이월드 > 📦 건물 파일로 저장 을 눌러요.
    - 받은 vworld-buildings.json 을 이 폴더(index.html 옆)에 넣고 같이 올려요.
    - 그러면 기본 주소(https://이름.netlify.app/ 또는 GitHub Pages 주소)가 키 없이 브이월드 건물로 열려요.
    - 공개 전에 브이월드 이용약관에서 받은 데이터를 다른 사이트에 다시 올려도 되는지(재배포 조건) 확인하세요.
@@ -36,6 +36,7 @@
    - 이 폴더의 login-config.js 를 메모장으로 열어 window.BREAD_LOGIN = { server: '' }; 의 따옴표 안에 로그인 서버 주소를 넣고 다시 올려요.
    - login-config.js 에는 서버 주소만 넣어요. 카카오·네이버의 client secret 같은 비밀 값은 절대 넣지 마세요(누구나 볼 수 있어요).
    - 비워 두면 로그인 버튼이 흐리게 보이고, 기록은 지금처럼 각자의 브라우저에만 저장돼요.
+   - ✏️ 제보하기와 🎄 모두의 소원 트리도 이 로그인 서버로 보내져요(서버가 없으면 제보는 각자의 브라우저에 보관돼요).
 
 새 버전으로 바꿀 때는 새 압축파일의 HTML 파일들을 이 폴더에 넣고(index.html 은 덮어쓰기, vworld-config.js·login-config.js 는 그대로) 다시 끌어다 놓아요.
 (예전 버전 이름의 HTML 파일이 남아 있으면 지워도 돼요.)
