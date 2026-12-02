@@ -109,8 +109,17 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 #busHud .btn{padding:8px 12px;background:#c8102e;color:#fff;box-shadow:0 3px 0 #7a1e1e}
 #bMusic.off{opacity:.6}
 /* 빵여권: the window and the full-screen stamp */
-.pass-card{width:min(1040px,100%)!important}
-.pass-body canvas{display:block;width:100%;height:auto;border-radius:12px;cursor:pointer}
+.pass-card{width:min(1040px,100%)!important;max-height:calc(100vh - 32px)!important;max-height:calc(100dvh - 32px)!important;padding:14px 18px 16px!important}
+.pass-card h3{margin:0 0 8px}
+.pass-body canvas{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;border-radius:12px;cursor:pointer}
+/* (v5.7) the open book fits the window: the two pages side by side are only as tall as the screen leaves room for under
+   the title and over the buttons, so nothing has to be scrolled (one page over the other on a narrow phone: as before) */
+@media (min-width:640px){.pass-body canvas{max-height:max(220px,calc(100vh - 172px));max-height:max(220px,calc(100dvh - 172px))}}
+@media (min-width:640px) and (max-width:879px){.pass-body canvas{max-height:max(220px,calc(100vh - 226px));max-height:max(220px,calc(100dvh - 226px))}}
+/* (a phone held sideways: no title over the book, so that the pages are as tall as they can be) */
+@media (min-width:640px) and (max-height:520px){.pass-card h3{display:none}.pass-card{padding:10px 14px 10px!important}.pass-body canvas{max-height:max(200px,calc(100vh - 118px));max-height:max(200px,calc(100dvh - 118px))}}
+.pass-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+.pass-foot .pass-pager,.modal .pass-foot .row{margin-top:0}
 .pass-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .pass-pager span{font-family:var(--font-title);font-size:16px;min-width:56px;text-align:center}
 .pass-pager .btn{padding:8px 14px;font-size:13px}
@@ -3545,7 +3554,7 @@ canvas#gl{z-index:2;background:transparent}
   "약국(kind: 약국)은 목록에 '원도심 약국'으로 따로 나옵니다. place: 'beside-office'면 lat·lon 대신 빵여권 발급소 바로 옆 건물 1층에 둡니다(lat·lon은 그 자리를 미리 적어 둔 값). note: 가게 창 아래 안내 문구. boardSpot { along, out }: 입간판을 문 옆에(길에서 볼 때 오른쪽으로 along m, 벽에서 out m).",
   "지하상가 가게: mall(호수)이 있으면 지상에 세우지 않고 중앙로 지하상가(메타버스, src/mall.js) 먹거리 광장의 자기 가게에 사장님이 서 있어요. lat·lon은 가까운 출구(4번) 자리예요. (underground: true는 예전 방식: 큰길 보도에 출구를 세우고 그 앞에서 안내)",
   "숙소(kind: 숙소)는 목록에 '대흥동 숙소'로 따로 나옵니다. 스튜디오 세모는 보내 주신 네이버 링크와 '숙소'라는 답으로 넣었고, 주소(대흥로157번길 26-9)는 공개 숙박 사이트 한 곳에서만 확인했습니다. 좌표는 그 도로명주소로 어림한 자리입니다(정확한 좌표를 알면 lat·lon만 고치면 됩니다).",
-  "책방(kind: 책방)은 목록에 '대흥동 책방'으로 따로 나옵니다. 온북은 보내 주신 네이버 지도 링크와 주소(대흥로175번길 20 3층)로 넣었고, 소개는 대전관광공사 '이달의 대전'(2026년 11월) 글에 나온 내용만 적었습니다(어른들을 위한 그림책 라운지 · 무인 책방 · 사전 예약 · 10:00–22:00). 무인 공간이라 문 앞에 서 있는 사람은 메타버스 안내원이라고 스스로 말합니다(who: '안내원' – 말 걸기 안내가 '사장님' 대신 이 이름으로 나옵니다). 3층 간판이 걸리도록 그 자리 건물을 3층 벽돌 건물 한 동으로 세웠습니다(src/world.js BIG_AT 'onbook'). 좌표는 도로명주소 번호로 어림한 자리입니다(정확한 좌표를 알면 lat·lon만 고치면 됩니다)."
+  "책방(kind: 책방)은 목록에 '대흥동 책방'으로 따로 나옵니다. 온북은 보내 주신 네이버 지도 링크와 주소(대흥로175번길 20 3층)로 넣었고, 소개는 대전관광공사 '이달의 대전'(2026년 11월) 글에 나온 내용만 적었습니다(어른들을 위한 그림책 라운지 · 무인 책방 · 사전 예약 · 10:00–22:00). 무인 공간이라 문 앞에 서 있는 사람은 메타버스 안내원이라고 스스로 말합니다(who: '안내원' – 말 걸기 안내가 '사장님' 대신 이 이름으로 나옵니다). 그 자리 건물을 3층 벽돌 건물 한 동으로 세우고(src/world.js BIG_AT 'onbook'), 건물 전체를 온북이 쓰는 것으로 해서 꾸민 상가 간판 없이 1층 문 위에 온북 간판을 달았습니다(floor: 1 – 주소에 '3층'이 있어도 간판을 1층에). 좌표는 도로명주소 번호로 어림한 자리입니다(정확한 좌표를 알면 lat·lon만 고치면 됩니다)."
  ],
  "shops": [
   {
@@ -5315,15 +5324,16 @@ canvas#gl{z-index:2;background:transparent}
    "icon": "📚",
    "color": "#2f5d50",
    "address": "대전 중구 대흥로175번길 20 3층 (대흥동)",
+   "floor": 1,
    "lat": 36.3266002,
    "lon": 127.430571,
    "lines": [
-    "온북(ON BOOK)이에요 📚 어른들을 위한 그림책 라운지예요. 이 건물 3층에 있어요.",
+    "온북(ON BOOK)이에요 📚 어른들을 위한 그림책 라운지예요.",
     "혼자만의 시간을 편안하게 보낼 수 있는 무인 책방이기도 해요. 누구와 이야기를 나누지 않아도 괜찮은 곳으로 소개돼요.",
     "실제 온북은 직원이 없는 무인 공간이에요. 저는 메타버스에서만 서 있는 안내원이랍니다 🙂",
     "사전 예약한 뒤 이용해요. 가기 전에 이용할 수 있는 시간을 확인하고 예약하세요. 운영 시간은 오전 10시부터 밤 10시까지로 소개돼 있어요."
    ],
-   "note": "위치는 도로명주소로 어림해 넣은 자리예요(스테이온달에서 길 건너 위쪽 3층 건물). 예약 방법·요금·운영 시간은 방문 전에 확인하세요.",
+   "note": "위치는 도로명주소로 어림해 넣은 자리예요(스테이온달에서 길 건너 위쪽 벽돌 건물). 예약 방법·요금·운영 시간은 방문 전에 확인하세요.",
    "npc": {
     "skin": "#F2CFAE",
     "hair": "#2B2118",
