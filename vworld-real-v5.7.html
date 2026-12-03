@@ -950,6 +950,11 @@ body.bars-tight2 :is(#questCard,#luckyBar){display:none!important} /* (still no 
   .barstack > :is(#luckyBar,#geoBar,#busRoute,#jobHud,#quizHud){width:auto!important}
   #barLow > :is(#jobHud,#quizHud){align-self:stretch}
   .barstack > :is([data-fold="1"],.mini){width:max-content!important;align-self:flex-start}
+  /* (v5.7: the two rules above for #jobHud · #quizHud – width:auto, stretch – outweighed this one, so the folded notice
+     "아픈 시민 3명" lay right across the screen: as wide as its words, and a little smaller) */
+  #barLow > :is(#jobHud,#quizHud)[data-fold="1"],.barstack > :is(#jobHud,#quizHud)[data-fold="1"]{width:max-content!important;align-self:flex-start!important}
+  :is(#quizHud,#jobHud)[data-fold="1"] .hf-mini{min-height:32px;padding:3px 10px 3px 8px;gap:5px;font-size:12px}
+  :is(#quizHud,#jobHud)[data-fold="1"] .hf-mini .hf-i{font-size:15px}
   #barTop > .mini{align-self:flex-end}
   #toasts{bottom:min(calc(100vh - 300px),max(calc(200px + env(safe-area-inset-bottom)),calc(240px + env(safe-area-inset-bottom) + var(--bars-low,0px))))!important}
   body.mobile #toasts{bottom:min(calc(100vh - 300px),max(calc(200px + env(safe-area-inset-bottom)),calc(168px + env(safe-area-inset-bottom) + var(--bars-low,0px))))!important}
