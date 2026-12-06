@@ -8,3 +8,12 @@
 // ⚠️ 이 파일에는 서버 주소만 넣으세요. 카카오·네이버의 client secret 같은 비밀 값은 절대 넣지 마세요(누구나 볼 수 있어요).
 //    비밀 값은 로그인 서버에만 둡니다(README의 '☁️ 카카오·네이버 로그인 서버').
 window.BREAD_LOGIN = { server: 'https://bread-login.sunproof.workers.dev' };
+
+// 🔒 사이트가 http:// 로 열리면 https:// 로 넘겨요 (btour.kr · www.btour.kr 에서만 · 주소 뒤의 ?… 와 #… 는 그대로 가져가요).
+//    로그인 서버는 https 주소만 받아서, http 로 열린 채로는 카카오 로그인과 가게 관리(사장님) 로그인이 되지 않아요.
+//    내 PC에서 localhost 로 열었을 때나 다른 주소에 올렸을 때는 아무 일도 하지 않아요.
+(function () {
+  try {
+    if (location.protocol === 'http:' && /^(www\.)?btour\.kr$/i.test(location.hostname)) location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+  } catch (e) {}
+})();
