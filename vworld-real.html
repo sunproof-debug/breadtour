@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>세웅이형과 함께하는 대전 빵지순례 · 브이월드 실사 v6.0</title>
+<title>세웅이형과 함께하는 대전 빵지순례 · 브이월드 실사 v6.5</title>
 <meta name="description" content="세웅이형과 함께 대전 원도심(은행동·대흥동) 빵집을 둘러보는 3D 메타버스 — 빵집 NPC, 꿈씨 패밀리, 빵티칸 순례버스, 우리들공원 빵콘서트, 스테이온달">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1197,7 +1197,7 @@ canvas#gl{z-index:2;background:transparent}
 
   <div id="title" class="hud">
     <div class="card">
-      <h1><span class="tt">세웅이형과 함께하는<br class="br-m"> 대전 빵지순례</span> <span class="ver ver-d">v6.0</span><small><span class="ver ver-m">v6.0</span><span class="desc">대전 공식 홍보대사 세웅이형이 안내하는 대전 원도심(은행동·대흥동) 3D 메타버스.</span></small></h1>
+      <h1><span class="tt">세웅이형과 함께하는<br class="br-m"> 대전 빵지순례</span> <span class="ver ver-d">v6.5</span><small><span class="ver ver-m">v6.5</span><span class="desc">대전 공식 홍보대사 세웅이형이 안내하는 대전 원도심(은행동·대흥동) 3D 메타버스.</span></small></h1>
       <button type="button" id="myLv" class="mylv" aria-label="나의 레벨"><b class="ml-lv">⭐ Lv.1</b><i class="ml-bar" aria-hidden="true"><i></i></i><span class="ml-xp"></span><span id="who" class="ml-who"></span></button>
     </div>
     <div class="toolbar">
@@ -1288,7 +1288,7 @@ canvas#gl{z-index:2;background:transparent}
   </div></div>
 
   <div class="modal" id="mInfo"><div class="card">
-    <h3>📖 빵지순례 안내 <span class="ver">v6.0</span></h3>
+    <h3>📖 빵지순례 안내 <span class="ver">v6.5</span></h3>
     <div class="row tut-row"><button class="btn berry" id="tutAgain">📖 세웅이형 안내 다시 보기</button><span class="muted">처음 들어올 때 본 세웅이형의 사용 방법 안내를 다시 봐요</span></div>
     <div class="row tut-row"><button class="btn" id="tutPark">🎪 빵콘서트장 안내 보기</button><span class="muted">열기구 · OX 퀴즈 · 가운데 체험존을 세웅이형이 차례로 보여 줘요</span></div>
     <div class="row tut-row"><a class="btn" id="ownerLink" href="owner.html" target="_blank" rel="noopener">🧑‍🍳 가게 관리</a><span class="muted">가게 사장님은 로그인해서 웨이팅 현황을 알리고, 쿠폰을 만들고, 가게 앞 사장님 말과 간판 그림을 바꿀 수 있어요</span></div>
@@ -1341,7 +1341,7 @@ canvas#gl{z-index:2;background:transparent}
     <p class="muted" id="vwToonS">만화풍으로 그릴 건물을 찾는 중…</p>
     <div class="row">
       <button class="btn ghost" id="vwKeyReset">인증키 다시 입력</button>
-      <a class="btn ghost" href="vworld-v6.0.html" style="text-decoration:none">🎨 만화 모드로</a>
+      <a class="btn ghost" href="vworld-v6.5.html" style="text-decoration:none">🎨 만화 모드로</a>
       <button class="btn ghost" data-close>닫기</button>
     </div>
     <p class="muted" id="vwCollide"></p>
@@ -1491,7 +1491,7 @@ canvas#gl{z-index:2;background:transparent}
 
   <div id="loader"><div class="card">
     <div class="bread">🥐</div>
-    <h2>세웅이형과 함께하는 대전 빵지순례 <span class="ver">v6.0</span></h2>
+    <h2>세웅이형과 함께하는 대전 빵지순례 <span class="ver">v6.5</span></h2>
     <div class="msg" style="font-size:14px">대전 공식 홍보대사 세웅이형이 안내하는 대전 원도심(은행동·대흥동) 3D 메타버스.</div>
     <div class="bar"><i id="loadBar"></i></div>
     <div class="msg" id="loadMsg">준비 중…</div>
@@ -1502,7 +1502,7 @@ canvas#gl{z-index:2;background:transparent}
       <ul>
         <li>vworld.kr › 오픈API › 인증키 발급에서 받은 키를 넣으세요. 이 화면은 <b>3D 지도(WebGL)</b>와 <b>2D 데이터 API</b>(건물 충돌용)를 써요. 키의 <b>서비스 URL</b>은 지금 주소 <code id="vwOrigin"></code>와 같아야 해요.</li>
         <li>키는 이 브라우저(localStorage)에만 저장되고 다른 곳으로 보내지 않아요.</li>
-        <li>키 없이 먼저 둘러보려면 <a href="?engine=cesium">Cesium 테스트 지도</a>나 <a href="index-v6.0.html">기본 버전</a>으로 들어가세요. 만화풍으로 보려면 <a href="vworld-v6.0.html">vworld-v6.0.html</a>이에요.</li>
+        <li>키 없이 먼저 둘러보려면 <a href="?engine=cesium">Cesium 테스트 지도</a>나 <a href="index-v6.5.html">기본 버전</a>으로 들어가세요. 만화풍으로 보려면 <a href="vworld-v6.5.html">vworld-v6.5.html</a>이에요.</li>
       </ul>
     </div>
 
