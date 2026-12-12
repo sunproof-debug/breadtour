@@ -1,0 +1,11 @@
+# btour.kr (v1.0, 1212c) - for search robots (Naver Yeti, Googlebot, ...)
+# Everything may be crawled except the old version copies and the resting vworld pages
+# (the same game is on the homepage, https://btour.kr/) and the deploy notes.
+User-agent: *
+Disallow: /index-v
+Disallow: /vworld.html
+Disallow: /vworld-v
+Disallow: /vworld-real
+Disallow: /README-DEPLOY.txt
+
+Sitemap: https://btour.kr/sitemap.xml
