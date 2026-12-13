@@ -78,20 +78,761 @@ dt{color:var(--ink-2)}dd{margin:0;overflow-wrap:anywhere}
 .msg.ok{color:var(--mint)} .msg.no{color:var(--berry)}
 select{font:14px/1.3 var(--font);padding:8px 10px;min-height:38px;border-radius:10px;border:1px solid rgba(138,90,54,.35);background:var(--paper);color:var(--ink)}
 a{color:inherit}
+/* 📈🎟️ (1.0 · 1213f) 동시접속 그래프 · 쿠폰 현황 – the one color of the charts (checked against the card: light and dark) */
+:root{--viz:#b8641f;--viz-track:rgba(184,100,31,.16)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--viz:#d9892b;--viz-track:rgba(217,137,43,.2)}}
+.viz{position:relative;margin-top:10px;touch-action:pan-y}
+.viz svg{display:block;width:100%;overflow:visible}
+.viz svg:focus{outline:none}
+.viz svg:focus-visible{outline:2px solid var(--berry);outline-offset:4px;border-radius:6px}
+.viz .tick{font:11px/1 var(--font);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.viz .lab{font:700 12px/1 var(--font);fill:var(--ink)}
+.viz .reflab{font:12px/1 var(--font);fill:var(--ink-2)}
+.viz .col.hi{filter:brightness(1.18)}
+.viz .empty{padding:36px 0;text-align:center}
+.tip{position:absolute;top:0;left:0;z-index:2;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;visibility:hidden}
+.tip b{font:700 16px/1.3 var(--font)}
+.tip .k{display:inline-block;width:12px;height:2px;border-radius:1px;background:var(--viz);vertical-align:middle;margin-right:6px}
+.tip .m{color:var(--ink-2)}
+.meter{display:inline-block;width:64px;height:8px;border-radius:4px;background:var(--viz-track);vertical-align:middle;margin-right:7px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--viz)}
+.kind.full{background:rgba(244,162,97,.25);color:#b4531d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kind.full{color:#f4a261}}
+details.tv{margin-top:10px}
+details.tv summary{cursor:pointer;font-size:13px;color:var(--ink-2);min-height:32px;display:flex;align-items:center}
+.tile b.sm{font-size:20px}
 </style>
 </head>
 <body>
 <main>
-  <h1>🛠️ 관리자 <small>세웅이형과 함께하는 대전 빵지순례 v1.0 · 접속 기록 · 튕김 기록 · 제보 · 소원 · 선물</small></h1>
+  <h1>🛠️ 관리자 <small>세웅이형과 함께하는 대전 빵지순례 v1.0 · 접속 기록 · 동시접속 · 튕김 기록 · 제보 · 소원 · 쿠폰 현황 · 선물</small></h1>
   <div id="app"><div class="card">불러오는 중…</div></div>
   <p class="muted">접속 · 튕김 기록에는 이름·계정·접속 주소(IP)가 없어요. 방문자는 브라우저마다의 임의 번호로만 구별돼요. 🎁 선물 탭만 로그인한 사람을 게임 이름으로 찾아요 (선물을 보낼 때만 쓰세요). 제보에 적힌 이메일은 답장에만 쓰세요.</p>
 </main>
 <script src="login-config.js"></script>
-<script>(()=>{var E="bread.admin.v1",L=String(window.BREAD_LOGIN&&window.BREAD_LOGIN.server||"").trim().replace(/\/+$/,""),M=document.getElementById("app"),s=(e,n={},...t)=>{let i=document.createElement(e);for(let[a,r]of Object.entries(n))a==="class"?i.className=r:a==="text"?i.textContent=r:a.startsWith("on")?i.addEventListener(a.slice(2),r):r!==!1&&r!=null&&i.setAttribute(a,r===!0?"":r);for(let a of t.flat())a!=null&&i.append(a);return i},g="",O="stats",S=14,C="";try{g=sessionStorage.getItem(E)||""}catch{}var R=e=>{g=e||"";try{g?sessionStorage.setItem(E,g):sessionStorage.removeItem(E)}catch{}},c=async(e,n)=>{let t;try{t=await fetch(`${L}${e}`,{method:n?"POST":"GET",cache:"no-store",headers:{...g?{Authorization:`Bearer ${g}`}:{},...n?{"Content-Type":"application/json"}:{}},body:n?JSON.stringify(n):void 0})}catch{return{net:!0}}let i={};try{i=await t.json()}catch{}return{status:t.status,ok:t.ok,j:i}},D=(e="")=>{R(""),C=e,d()},u=e=>{if(!e)return"";let n=new Date(e+9*36e5),t=i=>String(i).padStart(2,"0");return`${n.getUTCMonth()+1}/${n.getUTCDate()} ${t(n.getUTCHours())}:${t(n.getUTCMinutes())}`},v=e=>e>=3600?`${Math.floor(e/3600)}\uC2DC\uAC04 ${Math.floor(e%3600/60)}\uBD84`:e>=60?`${Math.floor(e/60)}\uBD84 ${e%60}\uCD08`:`${e||0}\uCD08`,I={killed:"\uBCF4\uB294 \uC911 \uAEBC\uC9D0","bg-killed":"\uB4A4\uC5D0 \uB454 \uC0AC\uC774 \uAEBC\uC9D0","gl-lost":"\uADF8\uB798\uD53D \uB04A\uAE40",freeze:"\uBA48\uCDA4",error:"\uD504\uB85C\uADF8\uB7A8 \uC624\uB958",promise:"\uD504\uB85C\uADF8\uB7A8 \uC624\uB958(\uBE44\uB3D9\uAE30)",boot:"\uBD88\uB7EC\uC624\uB294 \uC911 \uC624\uB958"},U={"":"\uC18C\uC2DD \uB04A\uAE40",hide:"\uD654\uBA74 \uB0B4\uB9BC",close:"\uB2EB\uC74C",...I},X={loaded:"\uBD88\uB7EC\uC624\uAE30 \uB05D",enter:"\uC785\uC7A5",stamp:"\uC2A4\uD0EC\uD504",coupon:"\uCFE0\uD3F0 \uBC1B\uAE30",bus:"\uBE75\uBC84\uC2A4",balloon:"\uC5F4\uAE30\uAD6C",quiz:"OX \uD034\uC988 \uC815\uB2F5",passport:"\uBE75\uC5EC\uAD8C \uBC1C\uAE09",kkumssi:"\uAFC8\uC528 \uB9CC\uB0A8",taste:"\uBD80\uC2A4 \uC2DC\uC2DD",boothBuy:"\uBD80\uC2A4\uC5D0\uC11C \uC0AC\uAE30",shop:"\uC0AC\uC7A5\uB2D8\uACFC \uC778\uC0AC",guide:"\uC548\uB0B4\uC6D0\uACFC \uB300\uD654",citizen:"\uBE75 \uC2DC\uBBFC \uD65C\uB3D9",job:"\uC9C1\uC5C5 \uBBF8\uC158",in:"\uC7A5\uC18C \uC774\uB3D9",login:"\uB85C\uADF8\uC778",freeze:"\uC7A0\uAE50 \uBA48\uCDA4(4~8\uCD08)","gl-back":"\uADF8\uB798\uD53D \uB418\uC0B4\uC544\uB0A8"},_=e=>s("span",{class:`kind ${e}`,text:I[e]||e}),f=(e,n,t)=>s("div",{class:"scroll"},s("table",{},s("thead",{},s("tr",{},e.map(i=>s("th",{class:i.num?"num":"",text:i.t})))),s("tbody",{},n.length?n.map(i=>s("tr",t?{class:"click",tabindex:"0",onclick:()=>t(i),onkeydown:a=>{a.key==="Enter"&&t(i)}}:{},e.map(a=>{let r=a.f(i);return s("td",{class:`${a.num?"num":""}${a.wrap?" wrap":""}`},r instanceof Node?r:document.createTextNode(r==null?"":String(r)))}))):s("tr",{},s("td",{colspan:String(e.length),class:"muted",text:"\uC544\uC9C1 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694."}))))),k=(e,n,t)=>s("div",{class:`tile${t?" bad":""}`},s("b",{text:String(e??0)}),s("span",{text:n}));function K(e){let n=s("input",{type:"password",maxlength:"200",autocomplete:"current-password",autocapitalize:"none",spellcheck:"false"}),t=s("p",{class:`msg ${C?"no":""}`,text:C}),i=s("button",{class:"btn go wide",type:"submit",text:"\uB85C\uADF8\uC778"}),a=s("form",{class:"card login",onsubmit:async r=>{if(r.preventDefault(),!n.value)return;i.disabled=!0,t.className="msg",t.textContent="\uD655\uC778\uD558\uB294 \uC911\u2026";let o=await c("/admin/login",{pw:n.value});if(i.disabled=!1,o.ok&&o.j.token){R(o.j.token),C="",d();return}t.className="msg no",t.textContent=o.net?"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.":o.j.error==="locked"?`\uC5EC\uB7EC \uBC88 \uD2C0\uB824\uC11C \uC7A0\uAE50 \uC7A0\uACBC\uC5B4\uC694. ${Math.max(1,Math.ceil((+o.j.wait||600)/60))}\uBD84 \uB4A4\uC5D0 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.`:o.j.error==="wrong"?`\uBE44\uBC00\uBC88\uD638\uAC00 \uB9DE\uC9C0 \uC54A\uC544\uC694.${o.j.left>0&&o.j.left<=3?` ${o.j.left}\uBC88 \uB354 \uD2C0\uB9AC\uBA74 10\uBD84 \uB3D9\uC548 \uC7A0\uACA8\uC694.`:""}`:o.j.error==="off"?q:o.j.error==="origin"?"\uC774 \uC8FC\uC18C\uC5D0\uC11C\uB294 \uB85C\uADF8\uC778\uD560 \uC218 \uC5C6\uC5B4\uC694 (\uC11C\uBC84\uC758 ALLOWED_ORIGINS).":"\uB85C\uADF8\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.",n.select()}},s("h2",{text:"\u{1F511} \uAD00\uB9AC\uC790 \uB85C\uADF8\uC778"}),s("label",{class:"field"},s("span",{text:"\uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638"}),n),s("div",{class:"row",style:"margin-top:14px"},i),t,s("p",{class:"muted small",text:"\uBE44\uBC00\uBC88\uD638\uB294 \uB85C\uADF8\uC778 \uC11C\uBC84\uC758 \uBE44\uBC00 \uAC12(ADMIN_PASSWORD)\uC774\uC5D0\uC694. \uC774 \uD398\uC774\uC9C0\uB098 \uD30C\uC77C \uC5B4\uB514\uC5D0\uB3C4 \uB4E4\uC5B4 \uC788\uC9C0 \uC54A\uC544\uC694. \uB85C\uADF8\uC778\uC740 12\uC2DC\uAC04 \uB4A4, \uB610\uB294 \uC774 \uD0ED\uC744 \uB2EB\uC73C\uBA74 \uB05D\uB098\uC694."}));M.replaceChildren(e&&e.admin===!1?s("div",{class:"card warn"},s("h2",{text:"\uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638\uAC00 \uC544\uC9C1 \uC5C6\uC5B4\uC694"}),s("p",{text:q})):a),e&&e.admin===!1||n.focus()}var q="\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638\uAC00 \uC544\uC9C1 \uC5C6\uC5B4\uC694. \uC11C\uBC84 \uD3F4\uB354\uC5D0\uC11C  npx wrangler secret put ADMIN_PASSWORD  \uB97C \uC2E4\uD589\uD558\uACE0 10\uC790 \uC774\uC0C1\uC758 \uBE44\uBC00\uBC88\uD638\uB97C \uB123\uC73C\uC138\uC694 (README-LOGIN.txt \uC758 \u300C\u{1F6E0}\uFE0F \uAD00\uB9AC\uC790\u300D).",V=[["stats","\u{1F4CA} \uC694\uC57D"],["visits","\u{1F6AA} \uC811\uC18D"],["crashes","\u{1F4A5} \uD295\uAE40"],["reports","\u270F\uFE0F \uC81C\uBCF4"],["wishes","\u{1F384} \uC18C\uC6D0"],["uses","\u{1F39F}\uFE0F \uCFE0\uD3F0 \uC0AC\uC6A9"],["gift","\u{1F381} \uC120\uBB3C"]],N={reports:0,wishes:0};function p(e){let n=s("select",{"aria-label":"\uAE30\uAC04",onchange:()=>{S=+n.value,d()}},[1,7,14,30,90].map(t=>s("option",{value:String(t),selected:t===S,text:t===1?"\uC624\uB298(24\uC2DC\uAC04)":`\uCD5C\uADFC ${t}\uC77C`})));M.replaceChildren(s("div",{class:"card"},s("div",{class:"row"},s("b",{text:"\uAD00\uB9AC\uC790\uB85C \uB85C\uADF8\uC778\uD588\uC5B4\uC694"}),s("span",{style:"flex:1"}),O==="stats"?n:null,s("button",{class:"btn sm ghost",text:"\uC0C8\uB85C \uACE0\uCE68",onclick:()=>d()}),s("button",{class:"btn sm ghost",text:"\uB85C\uADF8\uC544\uC6C3",onclick:()=>D()})),s("div",{class:"tabs"},V.map(([t,i])=>s("button",{class:`btn sm${O===t?" on":""}`,onclick:()=>{O=t,d()}},i,N[t]?s("span",{class:"n",text:String(N[t])}):null)))),...[e].flat())}var m=e=>e.status===401?(D("\uB85C\uADF8\uC778\uC774 \uB05D\uB0AC\uC5B4\uC694. \uB2E4\uC2DC \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694."),!0):e.ok?!1:(p(s("div",{class:"card warn"},s("p",{text:e.net?"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694.":e.status===503?"\uC11C\uBC84\uAC00 \uBC14\uBE60\uC694. \uC7A0\uC2DC \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694.":"\uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC5B4\uC694."}))),!0);async function Y(){let e=await c(`/admin/stats?days=${S}`);if(m(e))return;let n=e.j,t=n.total||{};N={reports:(n.open||{}).reports||0,wishes:(n.open||{}).wishes||0};let i=Math.max(1,...n.days.map(a=>a.visits));p([s("div",{class:"card"},s("h2",{text:S===1?"\uC624\uB298":`\uCD5C\uADFC ${S}\uC77C`}),s("div",{class:"tiles"},k(n.now,"\uC9C0\uAE08 \uC811\uC18D \uC911 (\uCD5C\uADFC 2\uBD84)"),k(t.visits,"\uC811\uC18D"),k(t.visitors,"\uBC29\uBB38\uC790 (\uBE0C\uB77C\uC6B0\uC800 \uC218)"),k(t.visits?v(Math.round(t.secs/t.visits)):"0\uCD08","\uD3C9\uADE0 \uBA38\uBB38 \uC2DC\uAC04"),k(t.killed,"\uBCF4\uB294 \uC911 \uAEBC\uC9D0",t.killed>0),k(t.bg_killed,"\uB4A4\uC5D0 \uB454 \uC0AC\uC774 \uAEBC\uC9D0"))),s("div",{class:"card"},s("h2",{text:"\uB0A0\uC9DC\uBCC4"}),f([{t:"\uB0A0\uC9DC",f:a=>a.day},{t:"\uC811\uC18D",num:1,f:a=>s("span",{},s("i",{class:"bar",style:`width:${Math.round(a.visits/i*90)}px`}),String(a.visits))},{t:"\uBC29\uBB38\uC790",num:1,f:a=>a.visitors},{t:"\uCC98\uC74C \uC628 \uC0AC\uB78C",num:1,f:a=>a.first_time},{t:"\uD3C9\uADE0(\uBD84)",num:1,f:a=>a.avg_min},{t:"\uB85C\uADF8\uC778",num:1,f:a=>a.logged_in},{t:"\uBCF4\uB294 \uC911 \uAEBC\uC9D0",num:1,f:a=>a.killed},{t:"\uB4A4\uC5D0\uC11C \uAEBC\uC9D0",num:1,f:a=>a.bg_killed},{t:"\uBABB \uBD88\uB7EC\uC634",num:1,f:a=>a.never_loaded},{t:"\uBB38\uC81C \uC788\uB358 \uC811\uC18D",num:1,f:a=>a.with_trouble}],n.days)),s("div",{class:"card"},s("h2",{text:"\uD295\uAE40 \uC694\uC57D (\uC885\uB958 \xB7 \uC9D0\uC791\uD55C \uC6D0\uC778 \xB7 \uC788\uB358 \uACF3)"}),s("p",{class:"muted",text:"\u300C\uBCF4\uB294 \uC911 \uAEBC\uC9D0\u300D\uC740 \uADF8 \uBC29\uBB38\uC790\uAC00 \uB2E4\uC2DC \uB4E4\uC5B4\uC654\uC744 \uB54C\uC5D0\uB9CC \uC54C \uC218 \uC788\uC5B4\uC694. \uB2E4\uC2DC \uC624\uC9C0 \uC54A\uC740 \uACBD\uC6B0\uB294 \uC811\uC18D \uBAA9\uB85D\uC758 \u300C\uC18C\uC2DD \uB04A\uAE40\u300D\uC73C\uB85C \uB0A8\uC544\uC694."}),f([{t:"\uC885\uB958",f:a=>_(a.kind)},{t:"\uD69F\uC218",num:1,f:a=>a.times},{t:"\uBC29\uBB38\uC790",num:1,f:a=>a.visitors},{t:"\uB4E4\uC5B4\uC628 \uC9C0(\uD3C9\uADE0)",num:1,f:a=>v(a.avg_sec_in||0)},{t:"\uC788\uB358 \uACF3",f:a=>a.place||""},{t:"\uC9D0\uC791\uD55C \uC6D0\uC778",wrap:1,f:a=>a.why}],n.crashes)),s("div",{class:"card"},s("h2",{text:"\uAE30\uAE30 \xB7 \uBE0C\uB77C\uC6B0\uC800\uBCC4"}),f([{t:"\uAE30\uAE30",f:a=>a.dev},{t:"\uC6B4\uC601\uCCB4\uC81C",f:a=>a.os},{t:"\uBE0C\uB77C\uC6B0\uC800",f:a=>a.br},{t:"\uC811\uC18D",num:1,f:a=>a.visits},{t:"\uBC29\uBB38\uC790",num:1,f:a=>a.visitors},{t:"\uBCF4\uB294 \uC911 \uAEBC\uC9D0",num:1,f:a=>a.killed?`${a.killed} (${Math.round(a.killed/a.visits*100)}%)`:0},{t:"\uB4A4\uC5D0\uC11C \uAEBC\uC9D0",num:1,f:a=>a.bg_killed},{t:"\uC18C\uC2DD \uB04A\uAE40",num:1,f:a=>a.lost_contact},{t:"\uBABB \uBD88\uB7EC\uC634",num:1,f:a=>a.never_loaded},{t:"\uBD88\uB7EC\uC624\uAE30(\uCD08)",num:1,f:a=>a.load_sec},{t:"fps",num:1,f:a=>a.fps},{t:"\uD3C9\uADE0(\uBD84)",num:1,f:a=>a.avg_min}],n.devices)),s("div",{class:"card"},s("h2",{text:"\uD55C \uC77C"}),f([{t:"\uD55C \uC77C",f:a=>X[a.k]||a.k},{t:"\uD69F\uC218",num:1,f:a=>a.times},{t:"\uC811\uC18D \uC218",num:1,f:a=>a.visits}],n.events))])}var Q=[{t:"\uB4E4\uC5B4\uC628 \uB54C",f:e=>u(e.at)},{t:"\uBA38\uBB38 \uC2DC\uAC04",num:1,f:e=>v(e.secs)},{t:"\uB05D",f:e=>e.ended===""&&Date.now()-e.last<15e4?s("span",{class:"kind ok",text:"\uC811\uC18D \uC911"}):I[e.ended]?_(e.ended):U[e.ended]||e.ended},{t:"\uAE30\uAE30",f:e=>e.dev},{t:"\uC6B4\uC601\uCCB4\uC81C",f:e=>e.os},{t:"\uBE0C\uB77C\uC6B0\uC800",f:e=>e.br},{t:"\uD654\uBA74",f:e=>e.scr},{t:"\uBD88\uB7EC\uC624\uAE30",num:1,f:e=>e.loaded?`${(e.loaded/1e3).toFixed(1)}\uCD08`:"\u2014"},{t:"fps",num:1,f:e=>e.fps?Math.round(e.fps):""},{t:"\uD55C \uC77C",num:1,f:e=>e.n},{t:"\uBB38\uC81C",num:1,f:e=>e.crashes||""},{t:"\uB85C\uADF8\uC778",f:e=>e.login},{t:"\uBA87 \uBC88\uC9F8",num:1,f:e=>e.nth},{t:"\uB098\uB77C",f:e=>e.country},{t:"\uC5B4\uB514\uC11C",f:e=>e.ref}];async function Z(){let e=await c("/admin/visits?limit=200");m(e)||p(s("div",{class:"card"},s("h2",{text:"\uCD5C\uADFC \uC811\uC18D 200\uAC74"}),s("p",{class:"muted",text:"\uC904\uC744 \uB204\uB974\uBA74 \uADF8 \uC811\uC18D\uC774 \uD55C \uC77C\uACFC \uBB38\uC81C\uB97C \uBCFC \uC218 \uC788\uC5B4\uC694."}),f(Q,e.j.visits,n=>tt(n.sid))))}var T=e=>s("dl",{},e.filter(([,n])=>n!==""&&n!=null).flatMap(([n,t])=>[s("dt",{text:n}),s("dd",{},t instanceof Node?t:document.createTextNode(String(t)))])),W=(e,n)=>f([{t:"\uB54C",f:t=>u(t.at)},{t:"\uB4E4\uC5B4\uC628 \uC9C0",num:1,f:t=>v(Math.max(0,Math.round((t.at-n)/1e3)))},{t:"\uD55C \uC77C",f:t=>X[t.k]||t.k},{t:"\uB0B4\uC6A9",wrap:1,f:t=>t.d}],e),F=e=>T([["\uB4E4\uC5B4\uC628 \uB54C",u(e.at)],["\uBA38\uBB38 \uC2DC\uAC04",v(e.secs)],["\uB05D",U[e.ended]||e.ended],["\uAE30\uAE30",[e.dev,e.os,e.br].filter(Boolean).join(" \xB7 ")],["\uD654\uBA74",e.scr],["\uADF8\uB798\uD53D \uCE69",e.gpu],["\uAE30\uAE30 \uBA54\uBAA8\uB9AC",e.mem?`${e.mem} GB`:""],["\uCF54\uC5B4",e.cores||""],["\uD654\uC9C8",e.quality],["\uBD88\uB7EC\uC624\uAE30",e.loaded?`${(e.loaded/1e3).toFixed(1)}\uCD08`:"\uB2E4 \uBD88\uB7EC\uC624\uAE30 \uC804\uC5D0 \uB05D\uB0A8"],["fps (\uD3C9\uADE0 / \uAC00\uC7A5 \uB0AE\uC744 \uB54C)",e.fps?`${e.fps} / ${e.fpsmin}`:""],["\uAC00\uC7A5 \uB9CE\uC774 \uC4F4 \uBA54\uBAA8\uB9AC",e.heap?`${e.heap} MB`:""],["\uB85C\uADF8\uC778",e.login],["\uBA87 \uBC88\uC9F8 \uC811\uC18D",e.nth],["\uD398\uC774\uC9C0 \xB7 \uBC84\uC804",`${e.page} \xB7 v${e.ver}`],["\uC5B8\uC5B4 \xB7 \uB098\uB77C",[e.lang,e.country].filter(Boolean).join(" \xB7 ")],["\uC5B4\uB514\uC11C \uC654\uB098",e.ref],["\uBC29\uBB38\uC790 \uBC88\uD638",e.vid],["\uC811\uC18D \uBC88\uD638",e.sid]]);async function tt(e){let n=await c(`/admin/visit?sid=${encodeURIComponent(e)}`);if(m(n))return;let{visit:t,events:i,crashes:a}=n.j;p([s("div",{class:"card"},s("div",{class:"row"},s("h2",{text:"\uC811\uC18D \uD55C \uAC74"}),s("span",{style:"flex:1"}),s("button",{class:"btn sm ghost",text:"\u2190 \uBAA9\uB85D",onclick:()=>d()})),F(t)),a.length?s("div",{class:"card"},s("h2",{text:"\uC774 \uC811\uC18D\uC758 \uBB38\uC81C"}),f([{t:"\uB54C",f:r=>u(r.at)},{t:"\uC885\uB958",f:r=>_(r.kind)},{t:"\uB4E4\uC5B4\uC628 \uC9C0",num:1,f:r=>v(r.up)},{t:"\uC9D0\uC791\uD55C \uC6D0\uC778 / \uC624\uB958",wrap:1,f:r=>r.msg||r.why}],a,r=>J(r.id))):null,s("div",{class:"card"},s("h2",{text:"\uD55C \uC77C"}),W(i,t.at))])}var z="";async function et(){let e=await c(`/admin/crashes?limit=200${z?`&kind=${z}`:""}`);if(m(e))return;let n=s("select",{"aria-label":"\uC885\uB958",onchange:()=>{z=n.value,d()}},[["","\uBAA8\uB4E0 \uC885\uB958"],...Object.entries(I)].map(([t,i])=>s("option",{value:t,selected:t===z,text:i})));p(s("div",{class:"card"},s("div",{class:"row"},s("h2",{text:"\uCD5C\uADFC \uD295\uAE40 200\uAC74"}),s("span",{style:"flex:1"}),n),s("p",{class:"muted",text:"\uC904\uC744 \uB204\uB974\uBA74 \uADF8\uB54C\uC758 \uC0C1\uD0DC(\uBA54\uBAA8\uB9AC\xB7fps\xB7\uC788\uB358 \uACF3\xB7\uC9C1\uC804\uC5D0 \uD55C \uC77C)\uC640 \uC624\uB958 \uC704\uCE58\uB97C \uBCFC \uC218 \uC788\uC5B4\uC694."}),f([{t:"\uB54C",f:t=>u(t.at)},{t:"\uC885\uB958",f:t=>_(t.kind)},{t:"\uB4E4\uC5B4\uC628 \uC9C0",num:1,f:t=>v(t.up)},{t:"\uAE30\uAE30",f:t=>t.dev},{t:"\uC6B4\uC601\uCCB4\uC81C",f:t=>t.os},{t:"\uBE0C\uB77C\uC6B0\uC800",f:t=>t.br},{t:"\uBA54\uBAA8\uB9AC",num:1,f:t=>t.mem?`${t.mem}GB`:""},{t:"\uC9D0\uC791\uD55C \uC6D0\uC778 / \uC624\uB958",wrap:1,f:t=>t.msg&&t.kind!=="gl-lost"&&t.kind!=="freeze"?t.msg:t.why}],e.j.crashes,t=>J(t.id))))}var st={up:"\uB4E4\uC5B4\uC628 \uC9C0(\uCD08)",ph:"\uB2E8\uACC4",fps:"fps",heap:"\uC4F0\uB358 \uBA54\uBAA8\uB9AC(MB)",lim:"\uBA54\uBAA8\uB9AC \uD55C\uB3C4(MB)",geo:"\uADF8\uB824 \uB454 \uBAA8\uC591 \uC218",tex:"\uADF8\uB9BC \uC218",calls:"\uD55C \uD654\uBA74 \uADF8\uB9AC\uAE30 \uD69F\uC218",tri:"\uC0BC\uAC01\uD615 \uC218",pr:"\uD654\uBA74 \uBC30\uC728",w:"\uB108\uBE44",h:"\uB192\uC774",x:"\uC704\uCE58 x",z:"\uC704\uCE58 z",in:"\uC788\uB358 \uACF3",ride:"\uD0C0\uACE0 \uC788\uB358 \uAC83",play:"\uC785\uC7A5\uD588\uB098",live:"\uD568\uAED8 \uBCF4\uB358 \uC0AC\uB78C",lost:"\uADF8\uB798\uD53D \uB04A\uAE40",offline:"\uC778\uD130\uB137 \uB04A\uAE40",net:"\uD1B5\uC2E0",hid:"\uD654\uBA74 \uB0B4\uB9B0 \uC9C0(\uCD08)",same:"\uAC19\uC740 \uD0ED\uC5D0\uC11C \uB2E4\uC2DC \uC5F4\uB9BC",discarded:"\uBE0C\uB77C\uC6B0\uC800\uAC00 \uD0ED\uC744 \uBC84\uB9BC",frozen:"\uBA48\uCD98 \uC2DC\uAC04(\uCD08)",diet:"\uC791\uAC8C \uB9CC\uB4E0 \uADF8\uB9BC",dietMB:"\uADF8\uB9BC \uB2E4\uC774\uC5B4\uD2B8\uB85C \uC904\uC778 \uBA54\uBAA8\uB9AC(MB)",dietLeft:"\uC904\uC77C \uADF8\uB9BC \uB0A8\uC74C",card:"\uADF8\uB798\uD53D \uCE74\uB4DC\uC758 \uADF8\uB9BC(MB)",evict:"\uCE74\uB4DC\uC5D0\uC11C \uB0B4\uB824\uB193\uC740 \uADF8\uB9BC",geoMB:"\uADF8\uB798\uD53D \uCE74\uB4DC\uC758 \uBAA8\uC591(MB)",geoOff:"\uCE74\uB4DC\uC5D0\uC11C \uB0B4\uB824\uB193\uC740 \uBAA8\uC591"};async function J(e){let n=await c(`/admin/crash?id=${e}`);if(m(n))return;let{crash:t,visit:i,events:a}=n.j,r={};try{r=JSON.parse(t.state||"{}")||{}}catch{r={}}let o=Array.isArray(r.last)?r.last:[];p([s("div",{class:"card"},s("div",{class:"row"},s("h2",{},_(t.kind),` ${u(t.at)}`),s("span",{style:"flex:1"}),s("button",{class:"btn sm ghost",text:"\u2190 \uBAA9\uB85D",onclick:()=>d()})),T([["\uC9D0\uC791\uD55C \uC6D0\uC778",t.why],["\uC624\uB958",t.msg],["\uB4E4\uC5B4\uC628 \uC9C0",v(t.up)],["\uAE30\uAE30",[t.dev,t.os,t.br].filter(Boolean).join(" \xB7 ")],["\uADF8\uB798\uD53D \uCE69",t.gpu],["\uAE30\uAE30 \uBA54\uBAA8\uB9AC",t.mem?`${t.mem} GB`:""],["\uD398\uC774\uC9C0 \xB7 \uBC84\uC804",`${t.page} \xB7 v${t.ver}`]]),t.stack?s("div",{},s("h3",{style:"margin-top:12px",text:"\uC624\uB958 \uC704\uCE58 (\uAC1C\uBC1C\uC790\uC5D0\uAC8C \uC774\uB300\uB85C \uBCF4\uB0B4 \uC8FC\uC138\uC694)"}),s("pre",{text:t.stack})):null),s("div",{class:"card"},s("h2",{text:"\uADF8\uB54C\uC758 \uC0C1\uD0DC"}),T(Object.entries(r).filter(([y])=>y!=="last").map(([y,$])=>[st[y]||y,typeof $=="object"?JSON.stringify($):$])),o.length?s("div",{},s("h3",{style:"margin-top:12px",text:"\uC9C1\uC804\uC5D0 \uD55C \uC77C (\uB4E4\uC5B4\uC628 \uC9C0 \uBA87 \uCD08 \xB7 \uBB34\uC5C7)"}),s("pre",{text:o.join(`
-`)})):null),i?s("div",{class:"card"},s("h2",{text:"\uADF8 \uC811\uC18D"}),F(i)):null,a&&a.length?s("div",{class:"card"},s("h2",{text:"\uADF8 \uC811\uC18D\uC774 \uD55C \uC77C"}),W(a,i?i.at:t.at)):null])}async function at(){let e=await c("/admin/reports?limit=200");if(m(e))return;let n=async(t,i)=>{let a=await c("/admin/report",{id:t.id,...i});m(a)||d()};N.reports=e.j.reports.filter(t=>!t.done).length,p(s("div",{class:"card"},s("h2",{text:"\u270F\uFE0F \uC81C\uBCF4 (\uAE30\uB2A5 \uC81C\uC548 \xB7 \uBC84\uADF8)"}),f([{t:"\uB54C",f:t=>u(t.at)},{t:"\uC885\uB958",f:t=>t.kind==="bug"?"\uBC84\uADF8":t.kind==="chat"?"\u{1F6A8} \uB300\uD654 \uC2E0\uACE0":"\uC81C\uC548"},{t:"\uB0B4\uC6A9",wrap:1,f:t=>t.body},{t:"\uC5B4\uB514\uC11C",f:t=>[t.place,t.x!=null?`(${t.x}, ${t.z})`:""].filter(Boolean).join(" ")},{t:"\uAE30\uAE30 \xB7 \uBC84\uC804",f:t=>[t.dev,t.ver&&`v${t.ver}`].filter(Boolean).join(" \xB7 ")},{t:"\uB2F5\uC7A5 \uBC1B\uC744 \uACF3",f:t=>t.email},{t:"",f:t=>s("div",{class:"row"},s("button",{class:"btn sm",text:t.done?"\uB2E4\uC2DC \uC5F4\uAE30":"\uCC98\uB9AC\uD568",onclick:()=>n(t,{done:!t.done})}),s("button",{class:"btn sm ghost",text:"\uC9C0\uC6B0\uAE30",onclick:()=>{window.confirm("\uC774 \uC81C\uBCF4\uB97C \uC9C0\uC6B8\uAE4C\uC694? \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uC5B4\uC694.")&&n(t,{del:!0})}}))}],e.j.reports)))}async function nt(){let e=await c("/admin/wishes?limit=200");if(m(e))return;let n=async(t,i)=>{let a=await c("/admin/wish",{id:t.id,...i});m(a)||d()};N.wishes=e.j.wishes.filter(t=>!t.ok).length,p(s("div",{class:"card"},s("h2",{text:"\u{1F384} \uC18C\uC6D0 (\uD2B8\uB9AC\uC5D0 \uAC78\uAE30 \uC804\uC5D0 \uD655\uC778)"}),s("p",{class:"muted",text:"\u300C\uD2B8\uB9AC\uC5D0 \uAC78\uAE30\u300D\uB97C \uB204\uB978 \uC18C\uC6D0\uB9CC \uBA54\uD0C0\uBC84\uC2A4\uC758 \uD070 \uD2B8\uB9AC\uC5D0 \uBCF4\uC5EC\uC694 (1\uBD84\uCBE4 \uB4A4)."}),f([{t:"\uB54C",f:t=>u(t.at)},{t:"\uC18C\uC6D0",wrap:1,f:t=>t.text},{t:"\uC774\uB984",f:t=>t.nick},{t:"\uC0C9",f:t=>t.color},{t:"\uC0C1\uD0DC",f:t=>t.ok?s("span",{class:"kind ok",text:"\uAC78\uB824 \uC788\uC74C"}):"\uAE30\uB2E4\uB9AC\uB294 \uC911"},{t:"",f:t=>s("div",{class:"row"},s("button",{class:`btn sm${t.ok?"":" go"}`,text:t.ok?"\uB0B4\uB9AC\uAE30":"\uD2B8\uB9AC\uC5D0 \uAC78\uAE30",onclick:()=>n(t,{ok:!t.ok})}),s("button",{class:"btn sm ghost",text:"\uC9C0\uC6B0\uAE30",onclick:()=>{window.confirm("\uC774 \uC18C\uC6D0\uC744 \uC9C0\uC6B8\uAE4C\uC694? \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uC5B4\uC694.")&&n(t,{del:!0})}}))}],e.j.wishes)))}async function it(){let e=await c("/admin/uses?limit=300");if(m(e))return;let n={bakery:"\uBE75\uC9D1 \uD560\uC778",lucky:"\uAE5C\uC9DD \uD560\uC778",drink:"\uBB34\uB8CC \uC74C\uB8CC",golden:"\uACE8\uB4E0 \uD2F0\uCF13",stay:"\uC219\uBC15\uAD8C",career:"\uC2E0\uBD84\xB7\uC804\uC9C1",quiz:"OX \uD034\uC988",owner:"\uC0AC\uC7A5\uB2D8 \uCFE0\uD3F0"};p([s("div",{class:"card"},s("h2",{text:"\u{1F39F}\uFE0F \uB9E4\uC7A5\uBCC4 \uCFE0\uD3F0 \uC0AC\uC6A9"}),s("p",{class:"muted",text:"\uC190\uB2D8 \uD654\uBA74\uC5D0\uC11C \uC9C1\uC6D0\uC774 \u300C\uBC00\uC5B4\uC11C \uC0AC\uC6A9 \uC644\uB8CC\u300D\uB97C \uBC00 \uB54C\uB9C8\uB2E4 \uD55C \uC904\uC529 \uB0A8\uC544\uC694. \uCFE0\uD3F0 \uC790\uCCB4\uB294 \uC190\uB2D8 \uBE0C\uB77C\uC6B0\uC800\uC5D0 \uC788\uC5B4\uC11C, \uC774 \uAE30\uB85D\uC740 \uD655\uC778\uC774 \uC544\uB2C8\uB77C \uC0AC\uC6A9 \uB0B4\uC5ED\uC774\uC5D0\uC694."}),f([{t:"\uB9E4\uC7A5",f:t=>t.shop||t.store},{t:"\uC0AC\uC6A9",f:t=>`${t.n}\uC7A5`},{t:"\uADF8\uC911 \uBCA0\uD0C0\uD14C\uC2A4\uD2B8",f:t=>t.beta?`${t.beta}\uC7A5`:""},{t:"\uB9C8\uC9C0\uB9C9",f:t=>u(t.last)}],e.j.shops||[])),s("div",{class:"card"},s("h2",{text:"\uCD5C\uADFC \uC0AC\uC6A9"}),f([{t:"\uB54C",f:t=>u(t.used_at)},{t:"\uB9E4\uC7A5",f:t=>t.shop||t.store},{t:"\uCFE0\uD3F0",wrap:1,f:t=>[t.title,t.benefit].filter(Boolean).join(" \xB7 ")},{t:"\uC885\uB958",f:t=>n[t.type]||t.type},{t:"\uCFE0\uD3F0 \uBC88\uD638",f:t=>t.code},{t:"",f:t=>t.beta?s("span",{class:"kind",text:"\uBCA0\uD0C0\uD14C\uC2A4\uD2B8"}):""}],e.j.uses||[]))])}var x="",G="15000",b=!0,w="",A=!0,P=e=>({kakao:"\uCE74\uCE74\uC624",naver:"\uB124\uC774\uBC84",host:"\u2B50 \uC138\uC6C5\uC774\uD615"})[e]||e||"";async function lt(){let[e,n]=await Promise.all([x?c(`/admin/find?nick=${encodeURIComponent(x)}`):Promise.resolve(null),c("/admin/gifts?limit=50")]);if(n.status===404||e&&e.status===404){p(s("div",{class:"card warn"},s("h2",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uB97C \uB2E4\uC2DC \uC62C\uB824\uC57C \uD574\uC694"}),s("p",{text:"\u{1F381} \uC120\uBB3C\uC740 1.0 \xB7 1211d \uC758 \uB85C\uADF8\uC778 \uC11C\uBC84(worker.js)\uBD80\uD130 \uB3FC\uC694. \uC774\uBC88 \uBB36\uC74C\uC758 worker.js \uB85C \uC11C\uBC84\uB97C \uB2E4\uC2DC \uC62C\uB9B0 \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694."})));return}if(m(n)||e&&m(e))return;let t=s("input",{type:"search",value:x,maxlength:"16",placeholder:"\uC608) \uAE68\uBE75\uC774",autocomplete:"off",spellcheck:"false"}),i=s("input",{type:"number",min:"0",max:"1000000",step:"100",value:G,inputmode:"numeric"}),a=s("input",{type:"checkbox",checked:b}),r=()=>{x=t.value.trim(),G=i.value,b=a.checked,w="",d()},o=async(l,h)=>{G=i.value,b=a.checked;let j=i.value.trim()===""?0:Math.floor(Number(i.value));if(!(j>=0&&j<=1e6)||!j&&!b){w="\uD604\uC7AC \uACBD\uD5D8\uCE58(0 ~ 1,000,000)\uB098 \u300C\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80\u300D \uC911 \uD558\uB098\uB294 \uACE8\uB77C \uC8FC\uC138\uC694.",A=!1,d();return}let H=[j?`\uD604\uC7AC \uACBD\uD5D8\uCE58\uB97C ${j.toLocaleString()} XP\uB85C`:"",b?"\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80(\uD55C \uC7A5\uC529)":""].filter(Boolean).join(" \xB7 ");if(!window.confirm(`\u300C${l.nick||"(\uC774\uB984 \uC5C6\uC74C)"}\u300D (${P(l.provider)} \uB85C\uADF8\uC778)\uC5D0\uAC8C \uC120\uBB3C\uC744 \uBCF4\uB0BC\uAE4C\uC694?
+<script id="coupons" type="application/json">{
+  "_설명": [
+    "메타버스에서 받는 쿠폰(실제 매장에서 쓰는 쿠폰) 설정입니다. 고친 뒤 npm run build 하면 페이지에 들어갑니다.",
+    "presets: 🎟️ (1208g) 쿠폰을 주는 가게와 쿠폰 내용입니다. 여기 적힌 가게만 쿠폰을 줍니다(다른 가게의 쿠폰은 모두 없앴어요). id는 쿠폰 하나하나의 아이디, shop은 가게 아이디, where는 쿠폰이 나오는 방식(surprise: 대흥동 매장 앞에 알림과 함께 아무 때나 깜짝 등장 · street: 빵콘서트장 부스 가게 – 길거리 아무 곳에 빛나는 쿠폰과 하늘까지 닿는 빛기둥 · drink: 쪽방집 – 길거리에 가끔 하나씩 놓이는 음료), big·line1·icon은 쿠폰 그림 글씨, benefit·terms는 쿠폰 내용, perDay는 하루 발행 수(null: 제한 없음), validHours는 받은 때부터 쓸 수 있는 시간, days는 나오는 요일(0 일요일 … 6 토요일, 없으면 매일)입니다.",
+    "쿠폰 하루(발행 주기)는 오전 9시에 시작합니다: 하루 발행 수가 오전 9시에 다시 채워지고, 한 기기는 쿠폰 하나를 하루(오전 9시 ~ 다음 날 오전 9시)에 한 장 받습니다. 하루 발행 수(선착순)는 로그인 서버가 셉니다 – 로그인 서버(worker.js의 PRESETS)에도 같은 목록(아이디 · 가게 · 하루 발행 수 · 시간 · 요일)이 있으니 함께 고치고 서버를 다시 올리세요. 서버가 이 목록을 모르면(옛 서버) 하루 발행 수가 정해진 쿠폰은 나오지 않고, 제한 없는 쿠폰만 나옵니다.",
+    "programNote: 골든 티켓(웨이팅 프리패스) · OX 퀴즈 · 신분/직업 쿠폰처럼 가게가 아닌 게임이 주는 쿠폰에 보여 주는 안내입니다. 이 쿠폰들은 지금 쓸 수 없습니다(사용 처리 밀기가 나오지 않습니다).",
+    "partners: 게임이 주는 쿠폰(golden · quiz · citizen · thief · police · doctor)을 실제로 쓰게 하려면 true로 바꾸세요. presets의 가게 쿠폰은 받으면 바로 쓸 수 있습니다.",
+    "쿠폰은 이용자 브라우저에 저장됩니다. 매장 직원은 화면의 매장 이름·혜택·유효기간·쿠폰번호를 보고, 화면 아래의 「직원 확인용: 밀어서 사용 완료」를 밀어 사용 처리합니다(사용 기록은 로그인 서버에 남습니다).",
+    "betaNote: 모든 쿠폰 아래에 유효기간 대신 보여 주는 안내 문구입니다. \"\"(빈 값)이면 유효기간이 나옵니다.",
+    "off: 사장님이 직접 만드는 쿠폰(지금은 로그인 서버에서 꺼져 있음)을 막는 가게 목록입니다. 로그인 서버(worker.js의 COUPON_OFF)에도 같은 목록이 있습니다.",
+    "quiz: ⭕❌ 우리들공원 빵콘서트장 OX 퀴즈(30분마다)에서 한 판에 couponAt(5)문제 이상 맞히면 주는 쿠폰입니다.",
+    "career: 🎖️ 신분과 전직. citizenEvery는 빵 시민의 웨이팅 알림·도둑 제보 몇 번마다 기본 쿠폰을 줄지, thiefEvery·policeEvery·doctorEvery는 빵 훔치기 성공·검거·진료 몇 번마다 직업 전용 쿠폰을 줄지, heistSec은 빵 도둑이 버텨야 하는 시간(초, 기본 300초=5분)이자 빵 경찰이 도둑을 잡아야 하는 시간, policeCount는 빵 도둑일 때 순찰하는 경찰 수입니다. citizen·thief·police·doctor 아래에서 쿠폰 이름(title)·혜택(benefit)·큰 글씨(big)를 바꿀 수 있어요."
+  ],
+  "program": "원도심 빵지순례 메타버스",
+  "betaNote": "",
+  "programNote": "베타 테스트 기간이라 사용할 수 없어요",
+  "betaUse": true,
+  "validDays": 7,
+  "surprise": {
+    "firstAfterSec": [
+      40,
+      90
+    ],
+    "everySec": [
+      70,
+      200
+    ],
+    "lastsSec": [
+      150,
+      240
+    ],
+    "max": 3
+  },
+  "street": {
+    "firstAfterSec": [
+      8,
+      25
+    ],
+    "everySec": [
+      30,
+      110
+    ],
+    "lastsSec": [
+      300,
+      420
+    ],
+    "max": 3,
+    "near": [
+      25,
+      200
+    ]
+  },
+  "drink": {
+    "firstAfterSec": [
+      60,
+      180
+    ],
+    "everySec": [
+      150,
+      420
+    ],
+    "lastsSec": [
+      240,
+      300
+    ]
+  },
+  "presets": [
+    {
+      "id": "bc-candycops",
+      "shop": "bc-candycops",
+      "name": "캔디콥스하우스",
+      "where": "street",
+      "big": "FREE",
+      "line1": "아메리카노 증정",
+      "icon": "☕",
+      "benefit": "1만원 이상 구입 시 아메리카노 증정",
+      "terms": [
+        "1만원 이상 구입 시 아메리카노 증정",
+        "48시간 이내에 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 48
+    },
+    {
+      "id": "housecove",
+      "shop": "housecove",
+      "name": "하우스코브",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "아메리카노 증정",
+      "icon": "☕",
+      "benefit": "1만원 이상 구입 시 아메리카노 증정",
+      "terms": [
+        "1만원 이상 구입 시 아메리카노 증정",
+        "48시간 이내에 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 48
+    },
+    {
+      "id": "bc-lutz",
+      "shop": "bc-lutz",
+      "name": "러츠작업실",
+      "where": "street",
+      "big": "50%",
+      "line1": "커피류 반값",
+      "icon": "☕",
+      "benefit": "오전 12시 이전 방문 시 커피류 반값",
+      "terms": [
+        "오전 12시 이전 방문 시 커피류 반값",
+        "유효기간: 발급 이후 7일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 168
+    },
+    {
+      "id": "bc-patisserielutz",
+      "shop": "bc-patisserielutz",
+      "name": "파티세리러츠",
+      "where": "street",
+      "big": "10%",
+      "line1": "결제 금액 할인",
+      "icon": "🎟️",
+      "benefit": "방문 시 결제 금액 10% 할인",
+      "terms": [
+        "방문 시 결제 금액 10% 할인",
+        "발급 3일 이내 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 72
+    },
+    {
+      "id": "sosin",
+      "shop": "sosin",
+      "name": "파티세리소신",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "아메리카노 증정",
+      "icon": "☕",
+      "benefit": "1만원 이상 구매 시 아메리카노 증정",
+      "terms": [
+        "1만원 이상 구매 시 아메리카노 증정",
+        "유효기간 1주일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 168
+    },
+    {
+      "id": "danwi",
+      "shop": "danwi",
+      "name": "단위",
+      "where": "surprise",
+      "big": "1천원",
+      "line1": "할인 · 구움과자 증정",
+      "icon": "🍪",
+      "benefit": "1만원 이상 구매 시 1,000원 할인 · 구움과자 5개 이상 구매 시 1개 무료 증정",
+      "terms": [
+        "1만원 이상 구매 시 1,000원 할인",
+        "구움과자 5개 이상 구매 시 1개 무료 증정",
+        "발급 후 2일 이내 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 20,
+      "validHours": 48
+    },
+    {
+      "id": "bc-lyrical",
+      "shop": "bc-lyrical",
+      "name": "리리컬베이킹 스튜디오",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "휘낭시에 러스크",
+      "icon": "🧁",
+      "benefit": "9,000원 이상 구매 시 휘낭시에 러스크 무료",
+      "terms": [
+        "9,000원 이상 구매 시 휘낭시에 러스크 무료",
+        "매장 오픈일: 매주 금 · 토 · 일 12시 오픈",
+        "소진 시 마감",
+        "발급 후 2일 이내 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 20,
+      "validHours": 48,
+      "days": [
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "jellypoe",
+      "shop": "jellypoe",
+      "name": "젤리포에",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "커스타드 푸딩 증정",
+      "icon": "🍮",
+      "benefit": "푸딩 2개 구매 시 커스타드 푸딩 1개 추가 증정",
+      "terms": [
+        "푸딩 2개 구매 시 커스타드 푸딩 1개 추가 증정",
+        "쿠폰 유효 기간: 48시간 이내",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 48
+    },
+    {
+      "id": "fest-sinbusan",
+      "shop": "fest-sinbusan",
+      "name": "신부산오뎅",
+      "where": "street",
+      "big": "2천원",
+      "line1": "구매 금액 할인",
+      "icon": "🍢",
+      "benefit": "2만 원 이상 구매 시 2,000원 할인",
+      "terms": [
+        "2만 원 이상 구매 시 2,000원 할인",
+        "쿠폰 유효기간: 발급 후 3일 이내",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 72
+    },
+    {
+      "id": "bc-mimi",
+      "shop": "bc-mimi",
+      "name": "미미제과점",
+      "where": "street",
+      "big": "FREE",
+      "line1": "아메리카노 증정",
+      "icon": "☕",
+      "benefit": "1만원 이상 구입 시 아메리카노 증정",
+      "terms": [
+        "1만원 이상 구입 시 아메리카노 증정",
+        "48시간 이내에 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 48
+    },
+    {
+      "id": "fest-daesongwan",
+      "shop": "fest-daesongwan",
+      "name": "대손관 본점",
+      "where": "street",
+      "big": "10%",
+      "line1": "홀 식사 할인",
+      "icon": "🍜",
+      "benefit": "홀 식사 시 10% 할인",
+      "terms": [
+        "홀 식사 시 10% 할인",
+        "48시간 이내 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 48
+    },
+    {
+      "id": "bc-aubedeppang",
+      "shop": "bc-aubedeppang",
+      "name": "오브드빵",
+      "where": "street",
+      "big": "5~10%",
+      "line1": "구매 금액 할인",
+      "icon": "🥐",
+      "benefit": "1만원 이상 5% · 2만원 이상 10% 할인",
+      "terms": [
+        "1만원 이상 구매 시 5% 할인",
+        "2만원 이상 구매 시 10% 할인",
+        "발급 후 2일 내 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 48
+    },
+    {
+      "id": "bc-modo-1",
+      "shop": "bc-modo",
+      "name": "모도상점",
+      "where": "street",
+      "big": "FREE",
+      "line1": "쫀득빵 증정",
+      "icon": "🥯",
+      "benefit": "샌드베이글 3개 구입 시 쫀득빵 1개 증정",
+      "terms": [
+        "샌드베이글 3개 구입 시 쫀득빵 1개 증정",
+        "48시간 이내에 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 48
+    },
+    {
+      "id": "bc-modo-2",
+      "shop": "bc-modo",
+      "name": "모도상점",
+      "where": "street",
+      "big": "FREE",
+      "line1": "보냉백 증정",
+      "icon": "🎁",
+      "benefit": "2만원 이상 구매 시 보냉백 증정",
+      "terms": [
+        "2만원 이상 구매 시 보냉백 증정",
+        "48시간 이내에 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 48
+    },
+    {
+      "id": "jjokbang",
+      "shop": "jjokbang",
+      "name": "쪽방집 (별관 · 달관)",
+      "where": "drink",
+      "big": "FREE",
+      "line1": "탄산음료",
+      "icon": "🥤",
+      "benefit": "탄산음료 1개 쿠폰",
+      "terms": [
+        "탄산음료 1개 쿠폰",
+        "유효기간 24시간",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 24
+    },
+    {
+      "id": "daje-1",
+      "shop": "daje",
+      "name": "다제베이커리",
+      "where": "surprise",
+      "big": "5%",
+      "line1": "총금액 할인",
+      "icon": "🍞",
+      "benefit": "총금액 5% 할인",
+      "terms": [
+        "총금액 5% 할인",
+        "유효기간: 쿠폰 받은 날로부터 3일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 72
+    },
+    {
+      "id": "daje-2",
+      "shop": "daje",
+      "name": "다제베이커리",
+      "where": "surprise",
+      "big": "10%",
+      "line1": "총금액 할인",
+      "icon": "🍞",
+      "benefit": "총금액 10% 할인",
+      "terms": [
+        "총금액 10% 할인",
+        "유효기간: 쿠폰 받은 날로부터 3일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 72
+    },
+    {
+      "id": "semo",
+      "shop": "semo",
+      "name": "세모과자점",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "콜드브루 증정",
+      "icon": "🧊",
+      "benefit": "산도 2개 이상 구매 시 콜드브루 1개 증정",
+      "terms": [
+        "산도 2개 이상 구매 시 콜드브루 1개 증정",
+        "발급 2일 이내 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 20,
+      "validHours": 48
+    },
+    {
+      "id": "bc-lilbakers",
+      "shop": "bc-lilbakers",
+      "name": "릴베이커스",
+      "where": "street",
+      "big": "10%",
+      "line1": "결제 금액 할인",
+      "icon": "🥖",
+      "benefit": "결제 금액 10% 할인 (중복 할인 제외)",
+      "terms": [
+        "결제 금액 10% 할인 (중복 할인 제외)",
+        "쿠폰 유효 기간: 30일 이내",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 720
+    },
+    {
+      "id": "bc-yeonseonheum-1",
+      "shop": "bc-yeonseonheum",
+      "name": "연선흠베이커리",
+      "where": "street",
+      "big": "FREE",
+      "line1": "아메리카노",
+      "icon": "☕",
+      "benefit": "아메리카노 커피 쿠폰",
+      "terms": [
+        "아메리카노 커피 쿠폰",
+        "유효기간: 3일 이내",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 72
+    },
+    {
+      "id": "bc-yeonseonheum-2",
+      "shop": "bc-yeonseonheum",
+      "name": "연선흠베이커리",
+      "where": "street",
+      "big": "FREE",
+      "line1": "고수분도너츠 증정",
+      "icon": "🍩",
+      "benefit": "홀케이크 구매 시 고수분도너츠 1개 증정",
+      "terms": [
+        "홀케이크 구매 시 고수분도너츠 1개 증정",
+        "유효기간: 3일 이내",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 72
+    },
+    {
+      "id": "bc-chokchok",
+      "shop": "bc-chokchok",
+      "name": "촉촉디저트 잼살롱",
+      "where": "street",
+      "big": "FREE",
+      "line1": "미니잼 4개 증정",
+      "icon": "🍓",
+      "benefit": "잼 3만원 이상 구매 시 맛보기 미니잼 4개 증정",
+      "terms": [
+        "잼 3만원 이상 구매 시 맛보기 미니잼 4개 증정 (정품 S사이즈 1개 용량에 준함)",
+        "매장 화 · 수 휴무",
+        "발급 7일 이내 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 168
+    },
+    {
+      "id": "bc-olivefarm",
+      "shop": "bc-olivefarm",
+      "name": "올리브팜베이커리",
+      "where": "street",
+      "big": "FREE",
+      "line1": "랜덤빵 증정",
+      "icon": "🫒",
+      "benefit": "1만원 이상 구매 시 랜덤빵 증정",
+      "terms": [
+        "1만원 이상 구매 시 랜덤빵 증정",
+        "쿠폰 유효 기간: 7일 이내",
+        "1일 1인 1회 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 168
+    },
+    {
+      "id": "bc-lemoncroissant",
+      "shop": "bc-lemoncroissant",
+      "name": "레몬크라상",
+      "where": "street",
+      "big": "FREE",
+      "line1": "랜덤빵 증정",
+      "icon": "🍋",
+      "benefit": "1만원 이상 구매 시 랜덤빵 증정",
+      "terms": [
+        "1만원 이상 구매 시 랜덤빵 증정",
+        "쿠폰 유효 기간: 7일 이내",
+        "1일 1인 1회 사용",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 168
+    },
+    {
+      "id": "mongsimcake",
+      "shop": "mongsimcake",
+      "name": "몽심케이크샵",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "랜덤 마들렌",
+      "icon": "🧁",
+      "benefit": "랜덤 마들렌 1개 증정",
+      "terms": [
+        "랜덤 마들렌 1개 증정",
+        "유효기간 24시간",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 24
+    },
+    {
+      "id": "bc-haekkeut",
+      "shop": "bc-haekkeut",
+      "name": "베이커리해끝",
+      "where": "street",
+      "big": "FREE",
+      "line1": "아메리카노 증정",
+      "icon": "☕",
+      "benefit": "1만원 이상 구매 시 아메리카노 증정",
+      "terms": [
+        "1만원 이상 구매 시 아메리카노 증정",
+        "유효기간 7일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 168
+    },
+    {
+      "id": "kkumisin-1",
+      "shop": "kkumisin",
+      "name": "꾸미신닭발",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "주먹밥 · 음료수",
+      "icon": "🍙",
+      "benefit": "메인 메뉴 주문 시 주먹밥 · 음료수 무료",
+      "terms": [
+        "메인 메뉴 주문 시 주먹밥 · 음료수 무료",
+        "쿠폰 유효기간: 발급 후 48시간",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 20,
+      "validHours": 48
+    },
+    {
+      "id": "kkumisin-2",
+      "shop": "kkumisin",
+      "name": "꾸미신닭발",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "왕계란말이",
+      "icon": "🍳",
+      "benefit": "메인 메뉴 주문 시 왕계란말이 무료",
+      "terms": [
+        "메인 메뉴 주문 시 왕계란말이 무료",
+        "쿠폰 유효기간: 발급 후 48시간",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 5,
+      "validHours": 48
+    },
+    {
+      "id": "coldbutter",
+      "shop": "coldbutter",
+      "name": "콜드버터베이크샵 대흥점",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "콜드브루 증정",
+      "icon": "🧊",
+      "benefit": "1만원 이상 구입 시 콜드브루 증정",
+      "terms": [
+        "1만원 이상 구입 시 콜드브루 증정",
+        "24시간 이내에 사용 가능",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 10,
+      "validHours": 24
+    },
+    {
+      "id": "masinae",
+      "shop": "masinae",
+      "name": "마시내 대흥점",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "군만두 서비스",
+      "icon": "🥟",
+      "benefit": "김피탕 주문 시 군만두 서비스",
+      "terms": [
+        "김피탕 주문 시 군만두 서비스",
+        "유효기간 48시간",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 48
+    },
+    {
+      "id": "holyoly",
+      "shop": "holyoly",
+      "name": "홀리올리",
+      "where": "surprise",
+      "big": "FREE",
+      "line1": "키티브라우니 무료",
+      "icon": "🍫",
+      "benefit": "오전 방문 시 키티브라우니 무료 (오전 11:59 주문까지)",
+      "terms": [
+        "오전 방문 시 키티브라우니 무료",
+        "오전 11:59 주문까지",
+        "유효기간 7일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 168
+    },
+    {
+      "id": "bc-ovenbrothers",
+      "shop": "bc-ovenbrothers",
+      "name": "오븐브라더스",
+      "where": "street",
+      "big": "5~10%",
+      "line1": "구매 금액 할인",
+      "icon": "🍞",
+      "benefit": "1만원 이상 5% · 2만원 이상 10% 할인",
+      "terms": [
+        "1만원 이상 구매 시 5% 할인",
+        "2만원 이상 구매 시 10% 할인",
+        "유효기간 7일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 168
+    },
+    {
+      "id": "fest-janggun",
+      "shop": "fest-janggun",
+      "name": "장군뒷고기",
+      "where": "street",
+      "big": "10%",
+      "line1": "결제 금액 할인",
+      "icon": "🥩",
+      "benefit": "오후 7시 이전 방문 시 결제 금액 10% 할인",
+      "terms": [
+        "오후 7시 이전 방문 시 결제 금액 10% 할인",
+        "유효기간: 발급 이후 7일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 168
+    }
+  ],
+  "off": [
+    "oshouse",
+    "sijoo",
+    "baro",
+    "hyundae",
+    "jinrojip",
+    "seoltang",
+    "gangbyeon",
+    "fest-taehwajang",
+    "seoulchicken",
+    "newgray",
+    "hwakjang",
+    "galbi",
+    "okcheon",
+    "jangwongap",
+    "daewon",
+    "sariwon",
+    "smile",
+    "dongwon"
+  ],
+  "partners": {
+    "golden": false,
+    "citizen": false,
+    "thief": false,
+    "police": false,
+    "doctor": false,
+    "quiz": false
+  },
+  "golden": {
+    "title": "골든 티켓 · 웨이팅 프리패스",
+    "terms": [
+      "빵여권 스탬프 10개를 모두 모은 분께 드리는 웨이팅 프리패스",
+      "참여 빵집 1곳에서 1회, 줄을 서지 않고 바로 입장·구매",
+      "직원에게 이 화면과 빵여권을 함께 보여 주세요"
+    ]
+  },
+  "quiz": {
+    "title": "OX 퀴즈 빵 쿠폰",
+    "big": "5%",
+    "benefit": "참여 빵집에서 빵 5% 할인 (1회)",
+    "line1": "OX 퀴즈 빵 쿠폰",
+    "color": "#3d7bd9",
+    "couponAt": 5
+  },
+  "career": {
+    "citizenEvery": 5,
+    "thiefEvery": 3,
+    "policeEvery": 3,
+    "doctorEvery": 5,
+    "heistSec": 300,
+    "policeCount": 3,
+    "citizen": {
+      "big": "5%",
+      "title": "빵 시민 활동 기본 쿠폰",
+      "benefit": "참여 빵집 빵 구매 5% 할인"
+    },
+    "thief": {
+      "big": "10%",
+      "title": "빵 도둑 전용 빵 쿠폰",
+      "benefit": "참여 빵집 빵 구매 10% 할인 (빵 도둑 전용)"
+    },
+    "police": {
+      "big": "10%",
+      "title": "빵 경찰 수호자 전용 쿠폰",
+      "benefit": "참여 빵집 빵 구매 10% 할인 (빵 경찰 전용)"
+    },
+    "doctor": {
+      "big": "10%",
+      "title": "빵 의사 전용 쿠폰",
+      "benefit": "참여 빵집 빵 구매 10% 할인 (빵 의사 전용)"
+    }
+  }
+}
+</script>
+<script>(()=>{var ct="bread.admin.v1",ut=String(window.BREAD_LOGIN&&window.BREAD_LOGIN.server||"").trim().replace(/\/+$/,""),tt=document.getElementById("app"),e=(s,a={},...t)=>{let r=document.createElement(s);for(let[l,o]of Object.entries(a))l==="class"?r.className=o:l==="text"?r.textContent=o:l.startsWith("on")?r.addEventListener(l.slice(2),o):o!==!1&&o!=null&&r.setAttribute(l,o===!0?"":o);for(let l of t.flat())l!=null&&r.append(l);return r},Z="",q="stats",T=14,at="";try{Z=sessionStorage.getItem(ct)||""}catch{}var $t=s=>{Z=s||"";try{Z?sessionStorage.setItem(ct,Z):sessionStorage.removeItem(ct)}catch{}},B=async(s,a)=>{let t;try{t=await fetch(`${ut}${s}`,{method:a?"POST":"GET",cache:"no-store",headers:{...Z?{Authorization:`Bearer ${Z}`}:{},...a?{"Content-Type":"application/json"}:{}},body:a?JSON.stringify(a):void 0})}catch{return{net:!0}}let r={};try{r=await t.json()}catch{}return{status:t.status,ok:t.ok,j:r}},nt=(s="")=>{$t(""),at=s,O()},S=s=>{if(!s)return"";let a=new Date(s+9*36e5),t=r=>String(r).padStart(2,"0");return`${a.getUTCMonth()+1}/${a.getUTCDate()} ${t(a.getUTCHours())}:${t(a.getUTCMinutes())}`},F=s=>s>=3600?`${Math.floor(s/3600)}\uC2DC\uAC04 ${Math.floor(s%3600/60)}\uBD84`:s>=60?`${Math.floor(s/60)}\uBD84 ${s%60}\uCD08`:`${s||0}\uCD08`,lt={killed:"\uBCF4\uB294 \uC911 \uAEBC\uC9D0","bg-killed":"\uB4A4\uC5D0 \uB454 \uC0AC\uC774 \uAEBC\uC9D0","gl-lost":"\uADF8\uB798\uD53D \uB04A\uAE40",freeze:"\uBA48\uCDA4",error:"\uD504\uB85C\uADF8\uB7A8 \uC624\uB958",promise:"\uD504\uB85C\uADF8\uB7A8 \uC624\uB958(\uBE44\uB3D9\uAE30)",boot:"\uBD88\uB7EC\uC624\uB294 \uC911 \uC624\uB958"},gt={"":"\uC18C\uC2DD \uB04A\uAE40",hide:"\uD654\uBA74 \uB0B4\uB9BC",close:"\uB2EB\uC74C",...lt},yt={loaded:"\uBD88\uB7EC\uC624\uAE30 \uB05D",enter:"\uC785\uC7A5",stamp:"\uC2A4\uD0EC\uD504",coupon:"\uCFE0\uD3F0 \uBC1B\uAE30",bus:"\uBE75\uBC84\uC2A4",balloon:"\uC5F4\uAE30\uAD6C",quiz:"OX \uD034\uC988 \uC815\uB2F5",passport:"\uBE75\uC5EC\uAD8C \uBC1C\uAE09",kkumssi:"\uAFC8\uC528 \uB9CC\uB0A8",taste:"\uBD80\uC2A4 \uC2DC\uC2DD",boothBuy:"\uBD80\uC2A4\uC5D0\uC11C \uC0AC\uAE30",shop:"\uC0AC\uC7A5\uB2D8\uACFC \uC778\uC0AC",guide:"\uC548\uB0B4\uC6D0\uACFC \uB300\uD654",citizen:"\uBE75 \uC2DC\uBBFC \uD65C\uB3D9",job:"\uC9C1\uC5C5 \uBBF8\uC158",in:"\uC7A5\uC18C \uC774\uB3D9",login:"\uB85C\uADF8\uC778",freeze:"\uC7A0\uAE50 \uBA48\uCDA4(4~8\uCD08)","gl-back":"\uADF8\uB798\uD53D \uB418\uC0B4\uC544\uB0A8"},et=s=>e("span",{class:`kind ${s}`,text:lt[s]||s}),w=(s,a,t)=>e("div",{class:"scroll"},e("table",{},e("thead",{},e("tr",{},s.map(r=>e("th",{class:r.num?"num":"",text:r.t})))),e("tbody",{},a.length?a.map(r=>e("tr",t?{class:"click",tabindex:"0",onclick:()=>t(r),onkeydown:l=>{l.key==="Enter"&&t(r)}}:{},s.map(l=>{let o=l.f(r);return e("td",{class:`${l.num?"num":""}${l.wrap?" wrap":""}`},o instanceof Node?o:document.createTextNode(o==null?"":String(o)))}))):e("tr",{},e("td",{colspan:String(s.length),class:"muted",text:"\uC544\uC9C1 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694."}))))),A=(s,a,t)=>e("div",{class:`tile${t?" bad":""}`},e("b",{text:String(s??0)}),e("span",{text:a}));function Et(s){let a=e("input",{type:"password",maxlength:"200",autocomplete:"current-password",autocapitalize:"none",spellcheck:"false"}),t=e("p",{class:`msg ${at?"no":""}`,text:at}),r=e("button",{class:"btn go wide",type:"submit",text:"\uB85C\uADF8\uC778"}),l=e("form",{class:"card login",onsubmit:async o=>{if(o.preventDefault(),!a.value)return;r.disabled=!0,t.className="msg",t.textContent="\uD655\uC778\uD558\uB294 \uC911\u2026";let v=await B("/admin/login",{pw:a.value});if(r.disabled=!1,v.ok&&v.j.token){$t(v.j.token),at="",O();return}t.className="msg no",t.textContent=v.net?"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.":v.j.error==="locked"?`\uC5EC\uB7EC \uBC88 \uD2C0\uB824\uC11C \uC7A0\uAE50 \uC7A0\uACBC\uC5B4\uC694. ${Math.max(1,Math.ceil((+v.j.wait||600)/60))}\uBD84 \uB4A4\uC5D0 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.`:v.j.error==="wrong"?`\uBE44\uBC00\uBC88\uD638\uAC00 \uB9DE\uC9C0 \uC54A\uC544\uC694.${v.j.left>0&&v.j.left<=3?` ${v.j.left}\uBC88 \uB354 \uD2C0\uB9AC\uBA74 10\uBD84 \uB3D9\uC548 \uC7A0\uACA8\uC694.`:""}`:v.j.error==="off"?wt:v.j.error==="origin"?"\uC774 \uC8FC\uC18C\uC5D0\uC11C\uB294 \uB85C\uADF8\uC778\uD560 \uC218 \uC5C6\uC5B4\uC694 (\uC11C\uBC84\uC758 ALLOWED_ORIGINS).":"\uB85C\uADF8\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.",a.select()}},e("h2",{text:"\u{1F511} \uAD00\uB9AC\uC790 \uB85C\uADF8\uC778"}),e("label",{class:"field"},e("span",{text:"\uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638"}),a),e("div",{class:"row",style:"margin-top:14px"},r),t,e("p",{class:"muted small",text:"\uBE44\uBC00\uBC88\uD638\uB294 \uB85C\uADF8\uC778 \uC11C\uBC84\uC758 \uBE44\uBC00 \uAC12(ADMIN_PASSWORD)\uC774\uC5D0\uC694. \uC774 \uD398\uC774\uC9C0\uB098 \uD30C\uC77C \uC5B4\uB514\uC5D0\uB3C4 \uB4E4\uC5B4 \uC788\uC9C0 \uC54A\uC544\uC694. \uB85C\uADF8\uC778\uC740 12\uC2DC\uAC04 \uB4A4, \uB610\uB294 \uC774 \uD0ED\uC744 \uB2EB\uC73C\uBA74 \uB05D\uB098\uC694."}));tt.replaceChildren(s&&s.admin===!1?e("div",{class:"card warn"},e("h2",{text:"\uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638\uAC00 \uC544\uC9C1 \uC5C6\uC5B4\uC694"}),e("p",{text:wt})):l),s&&s.admin===!1||a.focus()}var wt="\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uAD00\uB9AC\uC790 \uBE44\uBC00\uBC88\uD638\uAC00 \uC544\uC9C1 \uC5C6\uC5B4\uC694. \uC11C\uBC84 \uD3F4\uB354\uC5D0\uC11C  npx wrangler secret put ADMIN_PASSWORD  \uB97C \uC2E4\uD589\uD558\uACE0 10\uC790 \uC774\uC0C1\uC758 \uBE44\uBC00\uBC88\uD638\uB97C \uB123\uC73C\uC138\uC694 (README-LOGIN.txt \uC758 \u300C\u{1F6E0}\uFE0F \uAD00\uB9AC\uC790\u300D).",Nt=[["stats","\u{1F4CA} \uC694\uC57D"],["conc","\u{1F4C8} \uB3D9\uC2DC\uC811\uC18D"],["visits","\u{1F6AA} \uC811\uC18D"],["crashes","\u{1F4A5} \uD295\uAE40"],["reports","\u270F\uFE0F \uC81C\uBCF4"],["wishes","\u{1F384} \uC18C\uC6D0"],["coupons","\u{1F39F}\uFE0F \uCFE0\uD3F0 \uD604\uD669"],["uses","\u{1F9FE} \uCFE0\uD3F0 \uC0AC\uC6A9"],["gift","\u{1F381} \uC120\uBB3C"]],st={reports:0,wishes:0};function N(s){let a=e("select",{"aria-label":"\uAE30\uAC04",onchange:()=>{T=+a.value,O()}},[1,7,14,30,90].map(t=>e("option",{value:String(t),selected:t===T,text:t===1?"\uC624\uB298(24\uC2DC\uAC04)":`\uCD5C\uADFC ${t}\uC77C`})));tt.replaceChildren(e("div",{class:"card"},e("div",{class:"row"},e("b",{text:"\uAD00\uB9AC\uC790\uB85C \uB85C\uADF8\uC778\uD588\uC5B4\uC694"}),e("span",{style:"flex:1"}),q==="stats"||q==="conc"||q==="coupons"?a:null,e("button",{class:"btn sm ghost",text:"\uC0C8\uB85C \uACE0\uCE68",onclick:()=>O()}),e("button",{class:"btn sm ghost",text:"\uB85C\uADF8\uC544\uC6C3",onclick:()=>nt()})),e("div",{class:"tabs"},Nt.map(([t,r])=>e("button",{class:`btn sm${q===t?" on":""}`,onclick:()=>{q=t,O()}},r,st[t]?e("span",{class:"n",text:String(st[t])}):null)))),...[s].flat().filter(t=>t!=null))}var R=s=>s.status===401?(nt("\uB85C\uADF8\uC778\uC774 \uB05D\uB0AC\uC5B4\uC694. \uB2E4\uC2DC \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694."),!0):s.ok?!1:(N(e("div",{class:"card warn"},e("p",{text:s.net?"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694.":s.status===503?"\uC11C\uBC84\uAC00 \uBC14\uBE60\uC694. \uC7A0\uC2DC \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694.":"\uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC5B4\uC694."}))),!0);async function Ot(){let s=await B(`/admin/stats?days=${T}`);if(R(s))return;let a=s.j,t=a.total||{};st={reports:(a.open||{}).reports||0,wishes:(a.open||{}).wishes||0};let r=Math.max(1,...a.days.map(l=>l.visits));N([e("div",{class:"card"},e("h2",{text:T===1?"\uC624\uB298":`\uCD5C\uADFC ${T}\uC77C`}),e("div",{class:"tiles"},A(a.now,"\uC9C0\uAE08 \uC811\uC18D \uC911 (\uCD5C\uADFC 2\uBD84)"),A(t.visits,"\uC811\uC18D"),A(t.visitors,"\uBC29\uBB38\uC790 (\uBE0C\uB77C\uC6B0\uC800 \uC218)"),A(t.visits?F(Math.round(t.secs/t.visits)):"0\uCD08","\uD3C9\uADE0 \uBA38\uBB38 \uC2DC\uAC04"),A(t.killed,"\uBCF4\uB294 \uC911 \uAEBC\uC9D0",t.killed>0),A(t.bg_killed,"\uB4A4\uC5D0 \uB454 \uC0AC\uC774 \uAEBC\uC9D0"))),e("div",{class:"card"},e("h2",{text:"\uB0A0\uC9DC\uBCC4"}),w([{t:"\uB0A0\uC9DC",f:l=>l.day},{t:"\uC811\uC18D",num:1,f:l=>e("span",{},e("i",{class:"bar",style:`width:${Math.round(l.visits/r*90)}px`}),String(l.visits))},{t:"\uBC29\uBB38\uC790",num:1,f:l=>l.visitors},{t:"\uCC98\uC74C \uC628 \uC0AC\uB78C",num:1,f:l=>l.first_time},{t:"\uD3C9\uADE0(\uBD84)",num:1,f:l=>l.avg_min},{t:"\uB85C\uADF8\uC778",num:1,f:l=>l.logged_in},{t:"\uBCF4\uB294 \uC911 \uAEBC\uC9D0",num:1,f:l=>l.killed},{t:"\uB4A4\uC5D0\uC11C \uAEBC\uC9D0",num:1,f:l=>l.bg_killed},{t:"\uBABB \uBD88\uB7EC\uC634",num:1,f:l=>l.never_loaded},{t:"\uBB38\uC81C \uC788\uB358 \uC811\uC18D",num:1,f:l=>l.with_trouble}],a.days)),e("div",{class:"card"},e("h2",{text:"\uD295\uAE40 \uC694\uC57D (\uC885\uB958 \xB7 \uC9D0\uC791\uD55C \uC6D0\uC778 \xB7 \uC788\uB358 \uACF3)"}),e("p",{class:"muted",text:"\u300C\uBCF4\uB294 \uC911 \uAEBC\uC9D0\u300D\uC740 \uADF8 \uBC29\uBB38\uC790\uAC00 \uB2E4\uC2DC \uB4E4\uC5B4\uC654\uC744 \uB54C\uC5D0\uB9CC \uC54C \uC218 \uC788\uC5B4\uC694. \uB2E4\uC2DC \uC624\uC9C0 \uC54A\uC740 \uACBD\uC6B0\uB294 \uC811\uC18D \uBAA9\uB85D\uC758 \u300C\uC18C\uC2DD \uB04A\uAE40\u300D\uC73C\uB85C \uB0A8\uC544\uC694."}),w([{t:"\uC885\uB958",f:l=>et(l.kind)},{t:"\uD69F\uC218",num:1,f:l=>l.times},{t:"\uBC29\uBB38\uC790",num:1,f:l=>l.visitors},{t:"\uB4E4\uC5B4\uC628 \uC9C0(\uD3C9\uADE0)",num:1,f:l=>F(l.avg_sec_in||0)},{t:"\uC788\uB358 \uACF3",f:l=>l.place||""},{t:"\uC9D0\uC791\uD55C \uC6D0\uC778",wrap:1,f:l=>l.why}],a.crashes)),e("div",{class:"card"},e("h2",{text:"\uAE30\uAE30 \xB7 \uBE0C\uB77C\uC6B0\uC800\uBCC4"}),w([{t:"\uAE30\uAE30",f:l=>l.dev},{t:"\uC6B4\uC601\uCCB4\uC81C",f:l=>l.os},{t:"\uBE0C\uB77C\uC6B0\uC800",f:l=>l.br},{t:"\uC811\uC18D",num:1,f:l=>l.visits},{t:"\uBC29\uBB38\uC790",num:1,f:l=>l.visitors},{t:"\uBCF4\uB294 \uC911 \uAEBC\uC9D0",num:1,f:l=>l.killed?`${l.killed} (${Math.round(l.killed/l.visits*100)}%)`:0},{t:"\uB4A4\uC5D0\uC11C \uAEBC\uC9D0",num:1,f:l=>l.bg_killed},{t:"\uC18C\uC2DD \uB04A\uAE40",num:1,f:l=>l.lost_contact},{t:"\uBABB \uBD88\uB7EC\uC634",num:1,f:l=>l.never_loaded},{t:"\uBD88\uB7EC\uC624\uAE30(\uCD08)",num:1,f:l=>l.load_sec},{t:"fps",num:1,f:l=>l.fps},{t:"\uD3C9\uADE0(\uBD84)",num:1,f:l=>l.avg_min}],a.devices)),e("div",{class:"card"},e("h2",{text:"\uD55C \uC77C"}),w([{t:"\uD55C \uC77C",f:l=>yt[l.k]||l.k},{t:"\uD69F\uC218",num:1,f:l=>l.times},{t:"\uC811\uC18D \uC218",num:1,f:l=>l.visits}],a.events))])}var It=[{t:"\uB4E4\uC5B4\uC628 \uB54C",f:s=>S(s.at)},{t:"\uBA38\uBB38 \uC2DC\uAC04",num:1,f:s=>F(s.secs)},{t:"\uB05D",f:s=>s.ended===""&&Date.now()-s.last<15e4?e("span",{class:"kind ok",text:"\uC811\uC18D \uC911"}):lt[s.ended]?et(s.ended):gt[s.ended]||s.ended},{t:"\uAE30\uAE30",f:s=>s.dev},{t:"\uC6B4\uC601\uCCB4\uC81C",f:s=>s.os},{t:"\uBE0C\uB77C\uC6B0\uC800",f:s=>s.br},{t:"\uD654\uBA74",f:s=>s.scr},{t:"\uBD88\uB7EC\uC624\uAE30",num:1,f:s=>s.loaded?`${(s.loaded/1e3).toFixed(1)}\uCD08`:"\u2014"},{t:"fps",num:1,f:s=>s.fps?Math.round(s.fps):""},{t:"\uD55C \uC77C",num:1,f:s=>s.n},{t:"\uBB38\uC81C",num:1,f:s=>s.crashes||""},{t:"\uB85C\uADF8\uC778",f:s=>s.login},{t:"\uBA87 \uBC88\uC9F8",num:1,f:s=>s.nth},{t:"\uB098\uB77C",f:s=>s.country},{t:"\uC5B4\uB514\uC11C",f:s=>s.ref}];async function zt(){let s=await B("/admin/visits?limit=200");R(s)||N(e("div",{class:"card"},e("h2",{text:"\uCD5C\uADFC \uC811\uC18D 200\uAC74"}),e("p",{class:"muted",text:"\uC904\uC744 \uB204\uB974\uBA74 \uADF8 \uC811\uC18D\uC774 \uD55C \uC77C\uACFC \uBB38\uC81C\uB97C \uBCFC \uC218 \uC788\uC5B4\uC694."}),w(It,s.j.visits,a=>_t(a.sid))))}var ft=s=>e("dl",{},s.filter(([,a])=>a!==""&&a!=null).flatMap(([a,t])=>[e("dt",{text:a}),e("dd",{},t instanceof Node?t:document.createTextNode(String(t)))])),kt=(s,a)=>w([{t:"\uB54C",f:t=>S(t.at)},{t:"\uB4E4\uC5B4\uC628 \uC9C0",num:1,f:t=>F(Math.max(0,Math.round((t.at-a)/1e3)))},{t:"\uD55C \uC77C",f:t=>yt[t.k]||t.k},{t:"\uB0B4\uC6A9",wrap:1,f:t=>t.d}],s),bt=s=>ft([["\uB4E4\uC5B4\uC628 \uB54C",S(s.at)],["\uBA38\uBB38 \uC2DC\uAC04",F(s.secs)],["\uB05D",gt[s.ended]||s.ended],["\uAE30\uAE30",[s.dev,s.os,s.br].filter(Boolean).join(" \xB7 ")],["\uD654\uBA74",s.scr],["\uADF8\uB798\uD53D \uCE69",s.gpu],["\uAE30\uAE30 \uBA54\uBAA8\uB9AC",s.mem?`${s.mem} GB`:""],["\uCF54\uC5B4",s.cores||""],["\uD654\uC9C8",s.quality],["\uBD88\uB7EC\uC624\uAE30",s.loaded?`${(s.loaded/1e3).toFixed(1)}\uCD08`:"\uB2E4 \uBD88\uB7EC\uC624\uAE30 \uC804\uC5D0 \uB05D\uB0A8"],["fps (\uD3C9\uADE0 / \uAC00\uC7A5 \uB0AE\uC744 \uB54C)",s.fps?`${s.fps} / ${s.fpsmin}`:""],["\uAC00\uC7A5 \uB9CE\uC774 \uC4F4 \uBA54\uBAA8\uB9AC",s.heap?`${s.heap} MB`:""],["\uB85C\uADF8\uC778",s.login],["\uBA87 \uBC88\uC9F8 \uC811\uC18D",s.nth],["\uD398\uC774\uC9C0 \xB7 \uBC84\uC804",`${s.page} \xB7 v${s.ver}`],["\uC5B8\uC5B4 \xB7 \uB098\uB77C",[s.lang,s.country].filter(Boolean).join(" \xB7 ")],["\uC5B4\uB514\uC11C \uC654\uB098",s.ref],["\uBC29\uBB38\uC790 \uBC88\uD638",s.vid],["\uC811\uC18D \uBC88\uD638",s.sid]]);async function _t(s){let a=await B(`/admin/visit?sid=${encodeURIComponent(s)}`);if(R(a))return;let{visit:t,events:r,crashes:l}=a.j;N([e("div",{class:"card"},e("div",{class:"row"},e("h2",{text:"\uC811\uC18D \uD55C \uAC74"}),e("span",{style:"flex:1"}),e("button",{class:"btn sm ghost",text:"\u2190 \uBAA9\uB85D",onclick:()=>O()})),bt(t)),l.length?e("div",{class:"card"},e("h2",{text:"\uC774 \uC811\uC18D\uC758 \uBB38\uC81C"}),w([{t:"\uB54C",f:o=>S(o.at)},{t:"\uC885\uB958",f:o=>et(o.kind)},{t:"\uB4E4\uC5B4\uC628 \uC9C0",num:1,f:o=>F(o.up)},{t:"\uC9D0\uC791\uD55C \uC6D0\uC778 / \uC624\uB958",wrap:1,f:o=>o.msg||o.why}],l,o=>Mt(o.id))):null,e("div",{class:"card"},e("h2",{text:"\uD55C \uC77C"}),kt(r,t.at))])}var it="";async function Tt(){let s=await B(`/admin/crashes?limit=200${it?`&kind=${it}`:""}`);if(R(s))return;let a=e("select",{"aria-label":"\uC885\uB958",onchange:()=>{it=a.value,O()}},[["","\uBAA8\uB4E0 \uC885\uB958"],...Object.entries(lt)].map(([t,r])=>e("option",{value:t,selected:t===it,text:r})));N(e("div",{class:"card"},e("div",{class:"row"},e("h2",{text:"\uCD5C\uADFC \uD295\uAE40 200\uAC74"}),e("span",{style:"flex:1"}),a),e("p",{class:"muted",text:"\uC904\uC744 \uB204\uB974\uBA74 \uADF8\uB54C\uC758 \uC0C1\uD0DC(\uBA54\uBAA8\uB9AC\xB7fps\xB7\uC788\uB358 \uACF3\xB7\uC9C1\uC804\uC5D0 \uD55C \uC77C)\uC640 \uC624\uB958 \uC704\uCE58\uB97C \uBCFC \uC218 \uC788\uC5B4\uC694."}),w([{t:"\uB54C",f:t=>S(t.at)},{t:"\uC885\uB958",f:t=>et(t.kind)},{t:"\uB4E4\uC5B4\uC628 \uC9C0",num:1,f:t=>F(t.up)},{t:"\uAE30\uAE30",f:t=>t.dev},{t:"\uC6B4\uC601\uCCB4\uC81C",f:t=>t.os},{t:"\uBE0C\uB77C\uC6B0\uC800",f:t=>t.br},{t:"\uBA54\uBAA8\uB9AC",num:1,f:t=>t.mem?`${t.mem}GB`:""},{t:"\uC9D0\uC791\uD55C \uC6D0\uC778 / \uC624\uB958",wrap:1,f:t=>t.msg&&t.kind!=="gl-lost"&&t.kind!=="freeze"?t.msg:t.why}],s.j.crashes,t=>Mt(t.id))))}var Rt={up:"\uB4E4\uC5B4\uC628 \uC9C0(\uCD08)",ph:"\uB2E8\uACC4",fps:"fps",heap:"\uC4F0\uB358 \uBA54\uBAA8\uB9AC(MB)",lim:"\uBA54\uBAA8\uB9AC \uD55C\uB3C4(MB)",geo:"\uADF8\uB824 \uB454 \uBAA8\uC591 \uC218",tex:"\uADF8\uB9BC \uC218",calls:"\uD55C \uD654\uBA74 \uADF8\uB9AC\uAE30 \uD69F\uC218",tri:"\uC0BC\uAC01\uD615 \uC218",pr:"\uD654\uBA74 \uBC30\uC728",w:"\uB108\uBE44",h:"\uB192\uC774",x:"\uC704\uCE58 x",z:"\uC704\uCE58 z",in:"\uC788\uB358 \uACF3",ride:"\uD0C0\uACE0 \uC788\uB358 \uAC83",play:"\uC785\uC7A5\uD588\uB098",live:"\uD568\uAED8 \uBCF4\uB358 \uC0AC\uB78C",lost:"\uADF8\uB798\uD53D \uB04A\uAE40",offline:"\uC778\uD130\uB137 \uB04A\uAE40",net:"\uD1B5\uC2E0",hid:"\uD654\uBA74 \uB0B4\uB9B0 \uC9C0(\uCD08)",same:"\uAC19\uC740 \uD0ED\uC5D0\uC11C \uB2E4\uC2DC \uC5F4\uB9BC",discarded:"\uBE0C\uB77C\uC6B0\uC800\uAC00 \uD0ED\uC744 \uBC84\uB9BC",frozen:"\uBA48\uCD98 \uC2DC\uAC04(\uCD08)",diet:"\uC791\uAC8C \uB9CC\uB4E0 \uADF8\uB9BC",dietMB:"\uADF8\uB9BC \uB2E4\uC774\uC5B4\uD2B8\uB85C \uC904\uC778 \uBA54\uBAA8\uB9AC(MB)",dietLeft:"\uC904\uC77C \uADF8\uB9BC \uB0A8\uC74C",card:"\uADF8\uB798\uD53D \uCE74\uB4DC\uC758 \uADF8\uB9BC(MB)",evict:"\uCE74\uB4DC\uC5D0\uC11C \uB0B4\uB824\uB193\uC740 \uADF8\uB9BC",geoMB:"\uADF8\uB798\uD53D \uCE74\uB4DC\uC758 \uBAA8\uC591(MB)",geoOff:"\uCE74\uB4DC\uC5D0\uC11C \uB0B4\uB824\uB193\uC740 \uBAA8\uC591"};async function Mt(s){let a=await B(`/admin/crash?id=${s}`);if(R(a))return;let{crash:t,visit:r,events:l}=a.j,o={};try{o=JSON.parse(t.state||"{}")||{}}catch{o={}}let v=Array.isArray(o.last)?o.last:[];N([e("div",{class:"card"},e("div",{class:"row"},e("h2",{},et(t.kind),` ${S(t.at)}`),e("span",{style:"flex:1"}),e("button",{class:"btn sm ghost",text:"\u2190 \uBAA9\uB85D",onclick:()=>O()})),ft([["\uC9D0\uC791\uD55C \uC6D0\uC778",t.why],["\uC624\uB958",t.msg],["\uB4E4\uC5B4\uC628 \uC9C0",F(t.up)],["\uAE30\uAE30",[t.dev,t.os,t.br].filter(Boolean).join(" \xB7 ")],["\uADF8\uB798\uD53D \uCE69",t.gpu],["\uAE30\uAE30 \uBA54\uBAA8\uB9AC",t.mem?`${t.mem} GB`:""],["\uD398\uC774\uC9C0 \xB7 \uBC84\uC804",`${t.page} \xB7 v${t.ver}`]]),t.stack?e("div",{},e("h3",{style:"margin-top:12px",text:"\uC624\uB958 \uC704\uCE58 (\uAC1C\uBC1C\uC790\uC5D0\uAC8C \uC774\uB300\uB85C \uBCF4\uB0B4 \uC8FC\uC138\uC694)"}),e("pre",{text:t.stack})):null),e("div",{class:"card"},e("h2",{text:"\uADF8\uB54C\uC758 \uC0C1\uD0DC"}),ft(Object.entries(o).filter(([x])=>x!=="last").map(([x,I])=>[Rt[x]||x,typeof I=="object"?JSON.stringify(I):I])),v.length?e("div",{},e("h3",{style:"margin-top:12px",text:"\uC9C1\uC804\uC5D0 \uD55C \uC77C (\uB4E4\uC5B4\uC628 \uC9C0 \uBA87 \uCD08 \xB7 \uBB34\uC5C7)"}),e("pre",{text:v.join(`
+`)})):null),r?e("div",{class:"card"},e("h2",{text:"\uADF8 \uC811\uC18D"}),bt(r)):null,l&&l.length?e("div",{class:"card"},e("h2",{text:"\uADF8 \uC811\uC18D\uC774 \uD55C \uC77C"}),kt(l,r?r.at:t.at)):null])}async function Ut(){let s=await B("/admin/reports?limit=200");if(R(s))return;let a=async(t,r)=>{let l=await B("/admin/report",{id:t.id,...r});R(l)||O()};st.reports=s.j.reports.filter(t=>!t.done).length,N(e("div",{class:"card"},e("h2",{text:"\u270F\uFE0F \uC81C\uBCF4 (\uAE30\uB2A5 \uC81C\uC548 \xB7 \uBC84\uADF8)"}),w([{t:"\uB54C",f:t=>S(t.at)},{t:"\uC885\uB958",f:t=>t.kind==="bug"?"\uBC84\uADF8":t.kind==="chat"?"\u{1F6A8} \uB300\uD654 \uC2E0\uACE0":"\uC81C\uC548"},{t:"\uB0B4\uC6A9",wrap:1,f:t=>t.body},{t:"\uC5B4\uB514\uC11C",f:t=>[t.place,t.x!=null?`(${t.x}, ${t.z})`:""].filter(Boolean).join(" ")},{t:"\uAE30\uAE30 \xB7 \uBC84\uC804",f:t=>[t.dev,t.ver&&`v${t.ver}`].filter(Boolean).join(" \xB7 ")},{t:"\uB2F5\uC7A5 \uBC1B\uC744 \uACF3",f:t=>t.email},{t:"",f:t=>e("div",{class:"row"},e("button",{class:"btn sm",text:t.done?"\uB2E4\uC2DC \uC5F4\uAE30":"\uCC98\uB9AC\uD568",onclick:()=>a(t,{done:!t.done})}),e("button",{class:"btn sm ghost",text:"\uC9C0\uC6B0\uAE30",onclick:()=>{window.confirm("\uC774 \uC81C\uBCF4\uB97C \uC9C0\uC6B8\uAE4C\uC694? \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uC5B4\uC694.")&&a(t,{del:!0})}}))}],s.j.reports)))}async function Wt(){let s=await B("/admin/wishes?limit=200");if(R(s))return;let a=async(t,r)=>{let l=await B("/admin/wish",{id:t.id,...r});R(l)||O()};st.wishes=s.j.wishes.filter(t=>!t.ok).length,N(e("div",{class:"card"},e("h2",{text:"\u{1F384} \uC18C\uC6D0 (\uD2B8\uB9AC\uC5D0 \uAC78\uAE30 \uC804\uC5D0 \uD655\uC778)"}),e("p",{class:"muted",text:"\u300C\uD2B8\uB9AC\uC5D0 \uAC78\uAE30\u300D\uB97C \uB204\uB978 \uC18C\uC6D0\uB9CC \uBA54\uD0C0\uBC84\uC2A4\uC758 \uD070 \uD2B8\uB9AC\uC5D0 \uBCF4\uC5EC\uC694 (1\uBD84\uCBE4 \uB4A4)."}),w([{t:"\uB54C",f:t=>S(t.at)},{t:"\uC18C\uC6D0",wrap:1,f:t=>t.text},{t:"\uC774\uB984",f:t=>t.nick},{t:"\uC0C9",f:t=>t.color},{t:"\uC0C1\uD0DC",f:t=>t.ok?e("span",{class:"kind ok",text:"\uAC78\uB824 \uC788\uC74C"}):"\uAE30\uB2E4\uB9AC\uB294 \uC911"},{t:"",f:t=>e("div",{class:"row"},e("button",{class:`btn sm${t.ok?"":" go"}`,text:t.ok?"\uB0B4\uB9AC\uAE30":"\uD2B8\uB9AC\uC5D0 \uAC78\uAE30",onclick:()=>a(t,{ok:!t.ok})}),e("button",{class:"btn sm ghost",text:"\uC9C0\uC6B0\uAE30",onclick:()=>{window.confirm("\uC774 \uC18C\uC6D0\uC744 \uC9C0\uC6B8\uAE4C\uC694? \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uC5B4\uC694.")&&a(t,{del:!0})}}))}],s.j.wishes)))}async function Gt(){let s=await B("/admin/uses?limit=300");if(R(s))return;let a={bakery:"\uBE75\uC9D1 \uD560\uC778",lucky:"\uAE5C\uC9DD \uD560\uC778",drink:"\uBB34\uB8CC \uC74C\uB8CC",golden:"\uACE8\uB4E0 \uD2F0\uCF13",stay:"\uC219\uBC15\uAD8C",career:"\uC2E0\uBD84\xB7\uC804\uC9C1",quiz:"OX \uD034\uC988",owner:"\uC0AC\uC7A5\uB2D8 \uCFE0\uD3F0"};N([e("div",{class:"card"},e("h2",{text:"\u{1F39F}\uFE0F \uB9E4\uC7A5\uBCC4 \uCFE0\uD3F0 \uC0AC\uC6A9"}),e("p",{class:"muted",text:"\uC190\uB2D8 \uD654\uBA74\uC5D0\uC11C \uC9C1\uC6D0\uC774 \u300C\uBC00\uC5B4\uC11C \uC0AC\uC6A9 \uC644\uB8CC\u300D\uB97C \uBC00 \uB54C\uB9C8\uB2E4 \uD55C \uC904\uC529 \uB0A8\uC544\uC694. \uCFE0\uD3F0 \uC790\uCCB4\uB294 \uC190\uB2D8 \uBE0C\uB77C\uC6B0\uC800\uC5D0 \uC788\uC5B4\uC11C, \uC774 \uAE30\uB85D\uC740 \uD655\uC778\uC774 \uC544\uB2C8\uB77C \uC0AC\uC6A9 \uB0B4\uC5ED\uC774\uC5D0\uC694."}),w([{t:"\uB9E4\uC7A5",f:t=>t.shop||t.store},{t:"\uC0AC\uC6A9",f:t=>`${t.n}\uC7A5`},{t:"\uADF8\uC911 \uBCA0\uD0C0\uD14C\uC2A4\uD2B8",f:t=>t.beta?`${t.beta}\uC7A5`:""},{t:"\uB9C8\uC9C0\uB9C9",f:t=>S(t.last)}],s.j.shops||[])),e("div",{class:"card"},e("h2",{text:"\uCD5C\uADFC \uC0AC\uC6A9"}),w([{t:"\uB54C",f:t=>S(t.used_at)},{t:"\uB9E4\uC7A5",f:t=>t.shop||t.store},{t:"\uCFE0\uD3F0",wrap:1,f:t=>[t.title,t.benefit].filter(Boolean).join(" \xB7 ")},{t:"\uC885\uB958",f:t=>a[t.type]||t.type},{t:"\uCFE0\uD3F0 \uBC88\uD638",f:t=>t.code},{t:"",f:t=>t.beta?e("span",{class:"kind",text:"\uBCA0\uD0C0\uD14C\uC2A4\uD2B8"}):""}],s.j.uses||[]))])}var X="",pt="15000",K=!0,Y="",rt=!0,mt=s=>({kakao:"\uCE74\uCE74\uC624",naver:"\uB124\uC774\uBC84",host:"\u2B50 \uC138\uC6C5\uC774\uD615"})[s]||s||"";async function Ht(){let[s,a]=await Promise.all([X?B(`/admin/find?nick=${encodeURIComponent(X)}`):Promise.resolve(null),B("/admin/gifts?limit=50")]);if(a.status===404||s&&s.status===404){N(e("div",{class:"card warn"},e("h2",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uB97C \uB2E4\uC2DC \uC62C\uB824\uC57C \uD574\uC694"}),e("p",{text:"\u{1F381} \uC120\uBB3C\uC740 1.0 \xB7 1211d \uC758 \uB85C\uADF8\uC778 \uC11C\uBC84(worker.js)\uBD80\uD130 \uB3FC\uC694. \uC774\uBC88 \uBB36\uC74C\uC758 worker.js \uB85C \uC11C\uBC84\uB97C \uB2E4\uC2DC \uC62C\uB9B0 \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694."})));return}if(R(a)||s&&R(s))return;let t=e("input",{type:"search",value:X,maxlength:"16",placeholder:"\uC608) \uAE68\uBE75\uC774",autocomplete:"off",spellcheck:"false"}),r=e("input",{type:"number",min:"0",max:"1000000",step:"100",value:pt,inputmode:"numeric"}),l=e("input",{type:"checkbox",checked:K}),o=()=>{X=t.value.trim(),pt=r.value,K=l.checked,Y="",O()},v=async(c,f)=>{pt=r.value,K=l.checked;let $=r.value.trim()===""?0:Math.floor(Number(r.value));if(!($>=0&&$<=1e6)||!$&&!K){Y="\uD604\uC7AC \uACBD\uD5D8\uCE58(0 ~ 1,000,000)\uB098 \u300C\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80\u300D \uC911 \uD558\uB098\uB294 \uACE8\uB77C \uC8FC\uC138\uC694.",rt=!1,O();return}let g=[$?`\uD604\uC7AC \uACBD\uD5D8\uCE58\uB97C ${$.toLocaleString()} XP\uB85C`:"",K?"\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80(\uD55C \uC7A5\uC529)":""].filter(Boolean).join(" \xB7 ");if(!window.confirm(`\u300C${c.nick||"(\uC774\uB984 \uC5C6\uC74C)"}\u300D (${mt(c.provider)} \uB85C\uADF8\uC778)\uC5D0\uAC8C \uC120\uBB3C\uC744 \uBCF4\uB0BC\uAE4C\uC694?
 
-${H}
+${g}
 
-\uADF8 \uC0AC\uB78C\uC774 \uB2E4\uC74C\uC5D0 \uB85C\uADF8\uC778\uD574\uC11C \uAC8C\uC784\uC744 \uC5F4 \uB54C \uB4E4\uC5B4\uAC00\uC694.`))return;h.disabled=!0;let B=await c("/admin/gift",{user:l.user,xp:j,coupons:b});if(B.status===401){D("\uB85C\uADF8\uC778\uC774 \uB05D\uB0AC\uC5B4\uC694. \uB2E4\uC2DC \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694.");return}A=!!B.ok,w=B.ok?`\u{1F381} \u300C${l.nick}\u300D\uC5D0\uAC8C \uBCF4\uB0C8\uC5B4\uC694 (${H}). \uADF8 \uC0AC\uB78C\uC774 \uB2E4\uC74C\uC5D0 \uB85C\uADF8\uC778\uD574\uC11C \uAC8C\uC784\uC744 \uC5F4\uBA74 \uB4E4\uC5B4\uAC00\uC694.`:B.net?"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.":B.j.error==="many"?"\uC774 \uACC4\uC815\uC5D0 \uC544\uC9C1 \uBC1B\uC9C0 \uC54A\uC740 \uC120\uBB3C\uC774 5\uAC1C \uC788\uC5B4\uC694. \uC544\uB798 \u300C\uBCF4\uB0B8 \uC120\uBB3C\u300D\uC5D0\uC11C \uCDE8\uC18C\uD558\uAC70\uB098, \uBC1B\uC740 \uB4A4\uC5D0 \uBCF4\uB0B4 \uC8FC\uC138\uC694.":B.j.error==="not found"?"\uADF8 \uACC4\uC815\uC758 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC84C\uC5B4\uC694. \uB2E4\uC2DC \uCC3E\uC544 \uC8FC\uC138\uC694.":"\uBCF4\uB0B4\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.",d()},y=async l=>{if(!window.confirm(`\u300C${l.nick||"(\uC774\uB984 \uC5C6\uC74C)"}\u300D\uC5D0\uAC8C \uBCF4\uB0B8 \uC120\uBB3C\uC744 \uCDE8\uC18C\uD560\uAE4C\uC694? (\uC544\uC9C1 \uBC1B\uC9C0 \uC54A\uC740 \uAC83\uB9CC \uCDE8\uC18C\uB3FC\uC694)`))return;let h=await c("/admin/gift",{cancel:l.id});if(h.status===401){D("\uB85C\uADF8\uC778\uC774 \uB05D\uB0AC\uC5B4\uC694. \uB2E4\uC2DC \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694.");return}A=!!h.ok,w=h.ok?"\uC120\uBB3C\uC744 \uCDE8\uC18C\uD588\uC5B4\uC694.":h.status===404?"\uADF8 \uC0AC\uC774\uC5D0 \uBC1B\uC558\uAC70\uB098 \uC774\uBBF8 \uCDE8\uC18C\uB41C \uC120\uBB3C\uC774\uC5D0\uC694.":"\uCDE8\uC18C\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.",d()};t.addEventListener("keydown",l=>{l.key==="Enter"&&(l.preventDefault(),r())});let $=e&&e.j.found||[];p([s("div",{class:"card"},s("h2",{text:"\u{1F381} \uC120\uBB3C \uBCF4\uB0B4\uAE30"}),s("p",{class:"muted",text:"\uCE74\uCE74\uC624 \xB7 \uB124\uC774\uBC84\uB85C \uB85C\uADF8\uC778\uD574\uC11C \uAE30\uB85D\uC774 \uC11C\uBC84\uC5D0 \uC788\uB294 \uC0AC\uB78C\uB9CC \uCC3E\uC744 \uC218 \uC788\uC5B4\uC694. \uAC8C\uC784 \uC774\uB984\uC740 \uADF8 \uC0AC\uB78C\uC774 \uAC8C\uC784\uC5D0\uC11C \uC815\uD55C \uC774\uB984\uC774\uB77C \uAC19\uC740 \uC774\uB984\uC774 \uC5EC\uB7FF\uC77C \uC218 \uC788\uC5B4\uC694 \u2013 \uB9C8\uC9C0\uB9C9 \uC800\uC7A5 \uB54C\uC640 \uACBD\uD5D8\uCE58\uB85C \uACE8\uB77C \uC8FC\uC138\uC694."}),s("div",{class:"row",style:"align-items:flex-end"},s("label",{class:"field",style:"flex:1;min-width:200px"},s("span",{text:"\uAC8C\uC784 \uC774\uB984(\uB2C9\uB124\uC784)"}),t),s("button",{class:"btn go",type:"button",text:"\uCC3E\uAE30",onclick:r})),s("div",{class:"row",style:"margin-top:10px;align-items:flex-end"},s("label",{class:"field",style:"max-width:220px"},s("span",{text:"\uD604\uC7AC \uACBD\uD5D8\uCE58\uB97C \uC774 \uAC12\uC73C\uB85C"}),i,s("small",{class:"muted",text:"\uBE44\uC6B0\uAC70\uB098 0\uC774\uBA74 \uACBD\uD5D8\uCE58\uB294 \uADF8\uB300\uB85C"})),s("label",{class:"row check",style:"margin:0 0 12px"},a,"\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80 (\uAC00\uAC8C\uB9C8\uB2E4 \uD55C \uC7A5\uC529 \xB7 \uC774\uBBF8 \uAC00\uC9C4 \uAC74 \uBE7C\uACE0)")),s("p",{class:`msg ${w?A?"ok":"no":""}`,role:"status",text:w}),x?f([{t:"\uAC8C\uC784 \uC774\uB984",f:l=>l.nick},{t:"\uB85C\uADF8\uC778",f:l=>P(l.provider)},{t:"\uD604\uC7AC \uACBD\uD5D8\uCE58",num:1,f:l=>l.old?"1.0 \uC804 \uAE30\uB85D":`${(l.xp||0).toLocaleString()} XP`},{t:"\uCFE0\uD3F0\uD568",num:1,f:l=>`${l.coupons}\uC7A5`},{t:"\uB9C8\uC9C0\uB9C9 \uC800\uC7A5",f:l=>u(l.updated)},{t:"\uBC1B\uC9C0 \uC54A\uC740 \uC120\uBB3C",num:1,f:l=>l.waiting?`${l.waiting}\uAC1C`:""},{t:"",f:l=>{let h=s("button",{class:"btn sm go",type:"button",text:"\u{1F381} \uC120\uBB3C \uBCF4\uB0B4\uAE30"});return h.onclick=()=>o(l,h),h}}],$):null,x&&!$.length?s("p",{class:"muted",text:`\u300C${x}\u300D\uC774(\uAC00) \uB4E4\uC5B4\uAC04 \uAC8C\uC784 \uC774\uB984\uC758 \uB85C\uADF8\uC778 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694. \uB85C\uADF8\uC778\uD558\uC9C0 \uC54A\uACE0 \uD558\uB294 \uC0AC\uB78C\uC740 \uAE30\uB85D\uC774 \uC11C\uBC84\uC5D0 \uC5C6\uC5B4\uC11C \uCC3E\uC744 \uC218 \uC5C6\uC5B4\uC694.`}):null),s("div",{class:"card"},s("h2",{text:"\uBCF4\uB0B8 \uC120\uBB3C"}),f([{t:"\uBCF4\uB0B8 \uB54C",f:l=>u(l.at)},{t:"\uBC1B\uC744 \uC0AC\uB78C",f:l=>l.nick||"(\uC774\uB984 \uC5C6\uC74C)"},{t:"\uB85C\uADF8\uC778",f:l=>P(l.provider)},{t:"\uD604\uC7AC \uACBD\uD5D8\uCE58",num:1,f:l=>l.xp?`${l.xp.toLocaleString()} XP`:"\uADF8\uB300\uB85C"},{t:"\uCFE0\uD3F0",f:l=>l.coupons?"\uC804\uBD80":""},{t:"\uC0C1\uD0DC",f:l=>l.taken?s("span",{class:"kind ok",text:`\uBC1B\uC74C ${u(l.taken)}`}):"\uAE30\uB2E4\uB9AC\uB294 \uC911"},{t:"",f:l=>l.taken?"":s("button",{class:"btn sm ghost",type:"button",text:"\uCDE8\uC18C",onclick:()=>y(l)})}],n.j.gifts||[]))]),x||t.focus()}var rt={stats:Y,visits:Z,crashes:et,reports:at,wishes:nt,uses:it,gift:lt};async function d(){if(!L){M.replaceChildren(s("div",{class:"card warn"},s("p",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84 \uC8FC\uC18C\uAC00 \uC5C6\uC5B4\uC694 (login-config.js)."})));return}if(!g){let e=null;try{e=await(await fetch(`${L}/health`,{cache:"no-store"})).json()}catch{e=null}if(!e){M.replaceChildren(s("div",{class:"card warn"},s("p",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694. \uC7A0\uC2DC \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694."})));return}if(e.admin===void 0){M.replaceChildren(s("div",{class:"card warn"},s("p",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uAC00 \uC544\uC9C1 \uC608\uC804 \uBC84\uC804\uC774\uC5D0\uC694. \uC0C8 \uBC84\uC804(v5.5)\uC758 worker.js \uB85C \uB2E4\uC2DC \uC62C\uB9AC\uBA74 \uAD00\uB9AC\uC790 \uD654\uBA74\uC744 \uC4F8 \uC218 \uC788\uC5B4\uC694."})));return}K(e);return}await rt[O]()}d()})();</script>
+\uADF8 \uC0AC\uB78C\uC774 \uB2E4\uC74C\uC5D0 \uB85C\uADF8\uC778\uD574\uC11C \uAC8C\uC784\uC744 \uC5F4 \uB54C \uB4E4\uC5B4\uAC00\uC694.`))return;f.disabled=!0;let b=await B("/admin/gift",{user:c.user,xp:$,coupons:K});if(b.status===401){nt("\uB85C\uADF8\uC778\uC774 \uB05D\uB0AC\uC5B4\uC694. \uB2E4\uC2DC \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694.");return}rt=!!b.ok,Y=b.ok?`\u{1F381} \u300C${c.nick}\u300D\uC5D0\uAC8C \uBCF4\uB0C8\uC5B4\uC694 (${g}). \uADF8 \uC0AC\uB78C\uC774 \uB2E4\uC74C\uC5D0 \uB85C\uADF8\uC778\uD574\uC11C \uAC8C\uC784\uC744 \uC5F4\uBA74 \uB4E4\uC5B4\uAC00\uC694.`:b.net?"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.":b.j.error==="many"?"\uC774 \uACC4\uC815\uC5D0 \uC544\uC9C1 \uBC1B\uC9C0 \uC54A\uC740 \uC120\uBB3C\uC774 5\uAC1C \uC788\uC5B4\uC694. \uC544\uB798 \u300C\uBCF4\uB0B8 \uC120\uBB3C\u300D\uC5D0\uC11C \uCDE8\uC18C\uD558\uAC70\uB098, \uBC1B\uC740 \uB4A4\uC5D0 \uBCF4\uB0B4 \uC8FC\uC138\uC694.":b.j.error==="not found"?"\uADF8 \uACC4\uC815\uC758 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC84C\uC5B4\uC694. \uB2E4\uC2DC \uCC3E\uC544 \uC8FC\uC138\uC694.":"\uBCF4\uB0B4\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.",O()},x=async c=>{if(!window.confirm(`\u300C${c.nick||"(\uC774\uB984 \uC5C6\uC74C)"}\u300D\uC5D0\uAC8C \uBCF4\uB0B8 \uC120\uBB3C\uC744 \uCDE8\uC18C\uD560\uAE4C\uC694? (\uC544\uC9C1 \uBC1B\uC9C0 \uC54A\uC740 \uAC83\uB9CC \uCDE8\uC18C\uB3FC\uC694)`))return;let f=await B("/admin/gift",{cancel:c.id});if(f.status===401){nt("\uB85C\uADF8\uC778\uC774 \uB05D\uB0AC\uC5B4\uC694. \uB2E4\uC2DC \uB85C\uADF8\uC778\uD574 \uC8FC\uC138\uC694.");return}rt=!!f.ok,Y=f.ok?"\uC120\uBB3C\uC744 \uCDE8\uC18C\uD588\uC5B4\uC694.":f.status===404?"\uADF8 \uC0AC\uC774\uC5D0 \uBC1B\uC558\uAC70\uB098 \uC774\uBBF8 \uCDE8\uC18C\uB41C \uC120\uBB3C\uC774\uC5D0\uC694.":"\uCDE8\uC18C\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC7A0\uC2DC \uB4A4 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694.",O()};t.addEventListener("keydown",c=>{c.key==="Enter"&&(c.preventDefault(),o())});let I=s&&s.j.found||[];N([e("div",{class:"card"},e("h2",{text:"\u{1F381} \uC120\uBB3C \uBCF4\uB0B4\uAE30"}),e("p",{class:"muted",text:"\uCE74\uCE74\uC624 \xB7 \uB124\uC774\uBC84\uB85C \uB85C\uADF8\uC778\uD574\uC11C \uAE30\uB85D\uC774 \uC11C\uBC84\uC5D0 \uC788\uB294 \uC0AC\uB78C\uB9CC \uCC3E\uC744 \uC218 \uC788\uC5B4\uC694. \uAC8C\uC784 \uC774\uB984\uC740 \uADF8 \uC0AC\uB78C\uC774 \uAC8C\uC784\uC5D0\uC11C \uC815\uD55C \uC774\uB984\uC774\uB77C \uAC19\uC740 \uC774\uB984\uC774 \uC5EC\uB7FF\uC77C \uC218 \uC788\uC5B4\uC694 \u2013 \uB9C8\uC9C0\uB9C9 \uC800\uC7A5 \uB54C\uC640 \uACBD\uD5D8\uCE58\uB85C \uACE8\uB77C \uC8FC\uC138\uC694."}),e("div",{class:"row",style:"align-items:flex-end"},e("label",{class:"field",style:"flex:1;min-width:200px"},e("span",{text:"\uAC8C\uC784 \uC774\uB984(\uB2C9\uB124\uC784)"}),t),e("button",{class:"btn go",type:"button",text:"\uCC3E\uAE30",onclick:o})),e("div",{class:"row",style:"margin-top:10px;align-items:flex-end"},e("label",{class:"field",style:"max-width:220px"},e("span",{text:"\uD604\uC7AC \uACBD\uD5D8\uCE58\uB97C \uC774 \uAC12\uC73C\uB85C"}),r,e("small",{class:"muted",text:"\uBE44\uC6B0\uAC70\uB098 0\uC774\uBA74 \uACBD\uD5D8\uCE58\uB294 \uADF8\uB300\uB85C"})),e("label",{class:"row check",style:"margin:0 0 12px"},l,"\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80 (\uAC00\uAC8C\uB9C8\uB2E4 \uD55C \uC7A5\uC529 \xB7 \uC774\uBBF8 \uAC00\uC9C4 \uAC74 \uBE7C\uACE0)")),e("p",{class:`msg ${Y?rt?"ok":"no":""}`,role:"status",text:Y}),X?w([{t:"\uAC8C\uC784 \uC774\uB984",f:c=>c.nick},{t:"\uB85C\uADF8\uC778",f:c=>mt(c.provider)},{t:"\uD604\uC7AC \uACBD\uD5D8\uCE58",num:1,f:c=>c.old?"1.0 \uC804 \uAE30\uB85D":`${(c.xp||0).toLocaleString()} XP`},{t:"\uCFE0\uD3F0\uD568",num:1,f:c=>`${c.coupons}\uC7A5`},{t:"\uB9C8\uC9C0\uB9C9 \uC800\uC7A5",f:c=>S(c.updated)},{t:"\uBC1B\uC9C0 \uC54A\uC740 \uC120\uBB3C",num:1,f:c=>c.waiting?`${c.waiting}\uAC1C`:""},{t:"",f:c=>{let f=e("button",{class:"btn sm go",type:"button",text:"\u{1F381} \uC120\uBB3C \uBCF4\uB0B4\uAE30"});return f.onclick=()=>v(c,f),f}}],I):null,X&&!I.length?e("p",{class:"muted",text:`\u300C${X}\u300D\uC774(\uAC00) \uB4E4\uC5B4\uAC04 \uAC8C\uC784 \uC774\uB984\uC758 \uB85C\uADF8\uC778 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694. \uB85C\uADF8\uC778\uD558\uC9C0 \uC54A\uACE0 \uD558\uB294 \uC0AC\uB78C\uC740 \uAE30\uB85D\uC774 \uC11C\uBC84\uC5D0 \uC5C6\uC5B4\uC11C \uCC3E\uC744 \uC218 \uC5C6\uC5B4\uC694.`}):null),e("div",{class:"card"},e("h2",{text:"\uBCF4\uB0B8 \uC120\uBB3C"}),w([{t:"\uBCF4\uB0B8 \uB54C",f:c=>S(c.at)},{t:"\uBC1B\uC744 \uC0AC\uB78C",f:c=>c.nick||"(\uC774\uB984 \uC5C6\uC74C)"},{t:"\uB85C\uADF8\uC778",f:c=>mt(c.provider)},{t:"\uD604\uC7AC \uACBD\uD5D8\uCE58",num:1,f:c=>c.xp?`${c.xp.toLocaleString()} XP`:"\uADF8\uB300\uB85C"},{t:"\uCFE0\uD3F0",f:c=>c.coupons?"\uC804\uBD80":""},{t:"\uC0C1\uD0DC",f:c=>c.taken?e("span",{class:"kind ok",text:`\uBC1B\uC74C ${S(c.taken)}`}):"\uAE30\uB2E4\uB9AC\uB294 \uC911"},{t:"",f:c=>c.taken?"":e("button",{class:"btn sm ghost",type:"button",text:"\uCDE8\uC18C",onclick:()=>x(c)})}],a.j.gifts||[]))]),X||t.focus()}var Ft=(()=>{try{return JSON.parse(document.getElementById("coupons").textContent)||{}}catch{return{}}})(),Xt=new Map((Ft.presets||[]).map(s=>[s.id,s])),Zt="http://www.w3.org/2000/svg",k=(s,a={},...t)=>{let r=document.createElementNS(Zt,s);for(let[l,o]of Object.entries(a))o!=null&&r.setAttribute(l,String(o));for(let l of t)l!=null&&r.append(l);return r},ht=9*36e5,Q=s=>{let a=new Date(s+ht);return{mo:a.getUTCMonth()+1,d:a.getUTCDate(),h:a.getUTCHours(),mi:a.getUTCMinutes(),w:a.getUTCDay()}},jt=s=>Math.floor((s+ht)/864e5)*864e5-ht,ot="\uC77C\uC6D4\uD654\uC218\uBAA9\uAE08\uD1A0",dt=s=>String(s).padStart(2,"0"),St=s=>{let a=Q(s);return`${dt(a.h)}:${dt(a.mi)}`},V=s=>{let a=Q(s);return`${a.mo}/${a.d} (${ot[a.w]})`},P=s=>Math.round(s||0).toLocaleString("ko-KR"),J=s=>s>=10?Math.round(s).toLocaleString("ko-KR"):String(Math.round(s*10)/10),Bt=s=>N(e("div",{class:"card warn"},e("h2",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uB97C \uB2E4\uC2DC \uC62C\uB824\uC57C \uD574\uC694"}),e("p",{text:`${s} 1.0 \xB7 1213f \uC758 \uB85C\uADF8\uC778 \uC11C\uBC84(worker.js)\uBD80\uD130 \uB3FC\uC694. \uC774\uBC88 \uBB36\uC74C\uC758 worker.js \uB85C \uC11C\uBC84\uB97C \uB2E4\uC2DC \uC62C\uB9B0 \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694 (README-LOGIN.txt).`}))),At=s=>{let a=Math.max(1,s)/4,t=10**Math.floor(Math.log10(a)),r=Math.max(1,[1,2,5,10].map(l=>l*t).find(l=>l>=a));return[r,Math.max(r,Math.ceil(Math.max(1,s)/r)*r)]},Jt=(s,a)=>e("div",{class:"tile"},e("b",{class:"sm",text:s}),e("span",{text:a})),Dt=(s,a,t)=>{a.style.visibility="visible";let r=a.offsetWidth,l=s.clientWidth,o=t+14;o+r>l&&(o=t-14-r),o<0&&(o=Math.max(0,Math.min(l-r,t-r/2))),a.style.transform=`translate(${Math.round(o)}px,0)`},Lt=(s,a)=>{let t=-1,r=new ResizeObserver(()=>{if(!s.isConnected)return r.disconnect();let l=s.clientWidth;l&&Math.abs(l-t)>6&&(t=l,a())});r.observe(s),a()},Ct=(s,a,t,r)=>{s.addEventListener("keydown",l=>{let o=a();l.key==="ArrowLeft"||l.key==="ArrowRight"?(l.preventDefault(),r(Math.max(0,Math.min(t-1,o<0?t-1:o+(l.key==="ArrowLeft"?-1:1))))):l.key==="Home"||l.key==="End"?(l.preventDefault(),r(l.key==="Home"?0:t-1)):l.key==="Escape"&&r(-1)}),s.addEventListener("focus",()=>a()<0&&r(t-1)),s.addEventListener("blur",()=>r(-1)),s.addEventListener("pointerleave",l=>l.pointerType!=="touch"&&r(-1))};function qt(s,a,t){Lt(s,()=>{let r=Math.max(280,s.clientWidth||640),l=r<560?200:240,o=36,v=14,x=30,I=26,c=r-o-v,f=l-x-I,$=a[0].t,g=a[a.length-1].t,b=Math.max(1,g-$),L=Math.max(...a.map(u=>u.v)),[H,G]=At(L),M=u=>o+(a.length<2?c/2:(u-$)/b*c),j=u=>x+f-u/G*f,z=k("svg",{width:r,height:l,viewBox:`0 0 ${r} ${l}`,role:"img",tabindex:"0","aria-label":t.label});for(let u=0;u<=G;u+=H){let p=Math.round(j(u))+.5;z.append(k("line",{x1:o,x2:r-v,y1:p,y2:p,stroke:"var(--line)","stroke-width":1}),k("text",{x:o-7,y:p+4,"text-anchor":"end",class:"tick"},String(u)))}let C=t.ticks($,g).filter(u=>u.t>=$&&u.t<=g),U=C.length>1?Math.max(1,Math.ceil(52/((M(C[C.length-1].t)-M(C[0].t))/(C.length-1)))):1;C.forEach((u,p)=>p%U||z.append(k("text",{x:M(u.t),y:l-8,"text-anchor":"middle",class:"tick"},u.text)));let n=a.map((u,p)=>`${p?"L":"M"}${M(u.t).toFixed(1)},${j(u.v).toFixed(1)}`).join("");if(z.append(k("path",{d:`${n}L${M(g).toFixed(1)},${x+f}L${M($).toFixed(1)},${x+f}Z`,fill:"var(--viz)","fill-opacity":.1}),k("path",{d:n,fill:"none",stroke:"var(--viz)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"})),t.ref&&t.ref.t>$&&t.ref.t<=g){let u=Math.round(M(t.ref.t))+.5,p=u>r-v-190;z.append(k("line",{x1:u,x2:u,y1:x-8,y2:x+f,stroke:"var(--ink-2)","stroke-width":1.5,"stroke-dasharray":"6 4"}),k("text",{x:p?u-6:u+6,y:12,"text-anchor":p?"end":"start",class:"reflab"},t.ref.text))}if(L>0){let u=a.findIndex(_=>_.v===L),p=M(a[u].t),E=j(L);z.append(k("circle",{cx:p,cy:E,r:4.5,fill:"var(--viz)",stroke:"var(--card)","stroke-width":2}),k("text",{x:Math.max(o+30,Math.min(r-v-30,p)),y:E-9,"text-anchor":"middle",class:"lab"},`\uCD5C\uACE0 ${L}\uBA85`))}let m=k("line",{y1:x,y2:x+f,stroke:"var(--ink-2)","stroke-width":1,visibility:"hidden"}),h=k("circle",{r:4.5,fill:"var(--viz)",stroke:"var(--card)","stroke-width":2,visibility:"hidden"}),y=k("rect",{x:o,y:0,width:c,height:x+f,fill:"transparent"}),D=e("div",{class:"tip",role:"status"}),W=-1,i=u=>{if(W=u,u<0){m.setAttribute("visibility","hidden"),h.setAttribute("visibility","hidden"),D.style.visibility="hidden";return}let p=a[u],E=M(p.t);m.setAttribute("x1",E),m.setAttribute("x2",E),m.setAttribute("visibility","visible"),h.setAttribute("cx",E),h.setAttribute("cy",j(p.v)),h.setAttribute("visibility","visible"),D.replaceChildren(...t.tip(p)),Dt(s,D,E)},d=u=>{let p=z.getBoundingClientRect(),E=$+((u.clientX-p.left)*(r/p.width)-o)/c*b,_=0,vt=a.length-1;for(;_<vt;){let xt=_+vt>>1;a[xt].t<E?_=xt+1:vt=xt}return _>0&&E-a[_-1].t<a[_].t-E?_-1:_};z.append(m,h,y),y.addEventListener("pointermove",u=>i(d(u))),y.addEventListener("pointerdown",u=>i(d(u))),Ct(z,()=>W,a.length,i),s.replaceChildren(z,D)})}function Kt(s,a,t){Lt(s,()=>{let r=Math.max(280,s.clientWidth||640),l=r<560?180:210,o=36,v=8,x=24,I=24,c=r-o-v,f=l-x-I,$=a.length,g=c/$,b=Math.min(24,Math.max(3,g*.62)),L=Math.max(...a.map(h=>h.v)),[H,G]=At(L),M=h=>x+f-h/G*f,j=k("svg",{width:r,height:l,viewBox:`0 0 ${r} ${l}`,role:"img",tabindex:"0","aria-label":t.label}),z=g>=26?1:g>=13?3:6;for(let h=0;h<=G;h+=H){let y=Math.round(M(h))+.5;j.append(k("line",{x1:o,x2:r-v,y1:y,y2:y,stroke:"var(--line)","stroke-width":1}),k("text",{x:o-7,y:y+4,"text-anchor":"end",class:"tick"},String(h)))}let C=a.map((h,y)=>{let D=o+y*g+(g-b)/2,W=h.v/G*f,i=Math.min(4,b/2,W),d=x+f-W;return y%z||j.append(k("text",{x:o+y*g+g/2,y:l-8,"text-anchor":"middle",class:"tick"},h.label)),W>0?j.appendChild(k("path",{class:"col",fill:"var(--viz)",d:`M${D},${x+f}V${d+i}Q${D},${d} ${D+i},${d}H${D+b-i}Q${D+b},${d} ${D+b},${d+i}V${x+f}Z`})):null});if(L>0){let h=a.findIndex(y=>y.v===L);j.append(k("text",{x:o+h*g+g/2,y:M(L)-7,"text-anchor":"middle",class:"lab"},t.fmt(L)))}let U=e("div",{class:"tip",role:"status"}),n=-1,m=h=>{if(n>=0&&C[n]&&C[n].classList.remove("hi"),n=h,h<0){U.style.visibility="hidden";return}C[h]&&C[h].classList.add("hi"),U.replaceChildren(...a[h].tip()),Dt(s,U,o+h*g+g/2)};a.forEach((h,y)=>{let D=k("rect",{x:o+y*g,y:0,width:g,height:x+f,fill:"transparent"});D.addEventListener("pointerenter",()=>m(y)),D.addEventListener("pointerdown",()=>m(y)),j.append(D)}),Ct(j,()=>n,$,m),s.replaceChildren(j,U)})}async function Yt(){let s=await B(`/admin/conc?days=${T}`);if(s.status===404)return Bt("\u{1F4C8} \uB3D9\uC2DC\uC811\uC18D \uAE30\uB85D\uC740");if(R(s))return;let a=s.j,t=a.res,r=t===a.slot,l=t/a.slot,o=a.now,v=new Map(a.pts.map(i=>[i.t,i])),x=a.start?Math.max(a.from,a.start-a.start%t):0,I=o-o%t,c=a.recorded?a.recorded-a.recorded%t:1/0,f=[];if(x)for(let i=x;i<=I;i+=t){let d=v.get(i),u=i===I?Math.max(1,Math.min(l,Math.floor((o-i)/a.slot)+1)):l;f.push({t:i,v:d?d.peak:0,sum:d?d.sum:0,sl:u,avg:(d?d.sum:0)/u,live:d?d.live:i>=c?0:-1,calc:d?d.src===1:i<c})}let $=T===1?"\uCD5C\uADFC 24\uC2DC\uAC04":`\uCD5C\uADFC ${T}\uC77C`,g=f.reduce((i,d)=>i+d.sl,0),b=g?f.reduce((i,d)=>i+d.sum,0)/g:0,L=r?[...f.reduce((i,d)=>{let u=d.t-d.t%36e5,p=i.get(u)||{t:u,v:0,at:u};return d.v>p.v&&(p.v=d.v,p.at=d.t),i.set(u,p)},new Map).values()]:f.map(i=>({...i,at:i.t})),H=i=>{let d=Q(i);return r?`${d.mo}/${d.d} (${ot[d.w]}) ${dt(d.h)}:${dt(d.mi)}`:`${d.mo}/${d.d} (${ot[d.w]}) ${d.h}\uC2DC`},G=e("div",{class:"tiles"},A(a.here,"\uC9C0\uAE08 \uC811\uC18D \uC911 (\uCD5C\uADFC 2\uBD84 30\uCD08)"),a.live>=0?A(a.live,`\uD568\uAED8 \uBCF4\uAE30 \uC9C0\uAE08 (\uBC29 ${a.rooms}\uAC1C \xB7 \uBC29\uB9C8\uB2E4 ${a.roomMax}\uBA85)`):null,A(a.today?a.today.n:0,a.today?`\uC624\uB298 \uCD5C\uACE0 \xB7 ${St(a.today.t)}`:"\uC624\uB298 \uCD5C\uACE0"),A(a.top?a.top.n:0,a.top?`${$} \uCD5C\uACE0 \xB7 ${S(a.top.t)}`:`${$} \uCD5C\uACE0`),A(J(b),`${$} \uD3C9\uADE0 \uB3D9\uC2DC\uC811\uC18D`),Jt(a.recorded?S(a.recorded):"\uC544\uC9C1",a.recorded?"5\uBD84\uB9C8\uB2E4 \uAE30\uB85D \uC2DC\uC791":"5\uBD84\uB9C8\uB2E4 \uAE30\uB85D: \uC11C\uBC84\uB97C \uC62C\uB9B0 \uB4A4 \uCCAB \uC811\uC18D\uBD80\uD130"));if(!f.length){N([e("div",{class:"card"},e("h2",{text:`\u{1F4C8} \uB3D9\uC2DC\uC811\uC18D \xB7 ${$}`}),G),e("div",{class:"card"},e("p",{class:"muted empty",text:"\uC544\uC9C1 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694. \uB85C\uADF8\uC778 \uC11C\uBC84\uB97C \uC774\uBC88 worker.js \uB85C \uC62C\uB9B0 \uB4A4 \uB204\uAC00 \uAC8C\uC784\uC5D0 \uB4E4\uC5B4\uC624\uBA74 5\uBD84\uB9C8\uB2E4 \uD55C \uC904\uC529 \uC313\uC5EC\uC694."}))]);return}let M=e("div",{class:"viz"}),j=e("div",{class:"viz"}),z=f.some(i=>i.calc&&i.v>0),C=r?"5\uBD84\uB9C8\uB2E4 \uB3D9\uC2DC\uC811\uC18D":"1\uC2DC\uAC04\uB9C8\uB2E4 \uAC00\uC7A5 \uB9CE\uC558\uB358 \uB3D9\uC2DC\uC811\uC18D",U=e("details",{class:"tv"},e("summary",{text:`\uD45C\uB85C \uBCF4\uAE30 (${f.length}\uCE78)`}));U.addEventListener("toggle",()=>{U.open&&U.children.length<2&&U.append(w([{t:"\uB54C",f:i=>H(i.t)},{t:r?"\uC811\uC18D \uC911":"\uADF8 \uC2DC\uAC04 \uCD5C\uACE0",num:1,f:i=>i.v},...r?[]:[{t:"\uD3C9\uADE0",num:1,f:i=>J(i.avg)}],{t:"\uD568\uAED8 \uBCF4\uAE30",num:1,f:i=>i.live>=0?i.live:""},{t:"",f:i=>i.calc?"\uC811\uC18D \uAE30\uB85D\uC73C\uB85C \uACC4\uC0B0":""}],f.slice().reverse()))});let n=Array.from({length:24},()=>({s:0,n:0,mx:0,mt:0}));for(let i of L){let d=n[Q(i.t).h];d.s+=i.v,d.n++,i.v>d.mx&&(d.mx=i.v,d.mt=i.at)}let m=n.map((i,d)=>({label:`${d}\uC2DC`,v:i.n?i.s/i.n:0,tip:()=>[e("div",{},e("span",{class:"k"}),e("b",{text:`${J(i.n?i.s/i.n:0)}\uBA85`}),e("span",{class:"m",text:i.n>1?" \uB0A0\uB9C8\uB2E4 \uCD5C\uACE0\uC758 \uD3C9\uADE0":" \uCD5C\uACE0"})),e("div",{class:"m",text:`${d}\uC2DC ~ ${d+1}\uC2DC (\uD55C\uAD6D \uC2DC\uAC01)`}),i.n>1&&i.mx?e("div",{text:`\uAC00\uC7A5 \uB9CE\uC558\uB358 \uB0A0 ${i.mx}\uBA85 \xB7 ${V(i.mt)}`}):null].filter(Boolean)})),h=e("details",{class:"tv"},e("summary",{text:"\uD45C\uB85C \uBCF4\uAE30 (24\uCE78)"}),w([{t:"\uC2DC\uAC04\uB300",f:i=>i.label},{t:"\uB0A0\uB9C8\uB2E4 \uCD5C\uACE0\uC758 \uD3C9\uADE0",num:1,f:i=>J(i.v)},{t:"\uAC00\uC7A5 \uB9CE\uC558\uC744 \uB54C",num:1,f:i=>n[parseInt(i.label)].mx||""},{t:"\uADF8\uB54C",f:i=>n[parseInt(i.label)].mx?V(n[parseInt(i.label)].mt):""}],m)),y=[...f.reduce((i,d)=>{let u=jt(d.t),p=i.get(u)||{day:u,v:0,at:0,sum:0,sl:0,live:-1};return d.v>p.v&&(p.v=d.v,p.at=d.t),p.at||(p.at=d.t),p.sum+=d.sum,p.sl+=d.sl,p.live=Math.max(p.live,d.live),i.set(u,p)},new Map).values()].reverse(),D=Math.max(1,...y.map(i=>i.v)),W=n.reduce((i,d,u)=>d.n&&d.s/d.n>i.v?{v:d.s/d.n,h:u}:i,{v:0,h:-1});N([e("div",{class:"card"},e("h2",{text:`\u{1F4C8} \uB3D9\uC2DC\uC811\uC18D \xB7 ${$}`}),e("p",{class:"muted",text:"\uC811\uC18D \uC911 = \uCD5C\uADFC 2\uBD84 30\uCD08 \uC548\uC5D0 \uAC8C\uC784\uC774 \uC18C\uC2DD\uC744 \uBCF4\uB0B8 \uC811\uC18D\uC774\uC5D0\uC694 (\u{1F4CA} \uC694\uC57D\uC758 \u300C\uC9C0\uAE08 \uC811\uC18D \uC911\u300D\uACFC \uAC19\uC740 \uC148 \xB7 \uD654\uBA74\uC744 \uB0B4\uB9B0 \uC0AC\uB78C\uC740 \uBE60\uC838\uC694). \uD568\uAED8 \uBCF4\uAE30 = \uD568\uAED8 \uBCF4\uAE30 \uBC29\uC5D0 \uB4E4\uC5B4\uC640 \uC788\uB358 \uC0AC\uB78C\uC774\uC5D0\uC694."}),G),e("div",{class:"card"},e("h2",{text:C}),e("p",{class:"muted",text:`\uADF8\uB798\uD504 \uC704\uC5D0 \uB9C8\uC6B0\uC2A4\uB098 \uC190\uAC00\uB77D\uC744 \uC62C\uB9AC\uBA74 \uADF8 \uC2DC\uAC04\uC758 \uC22B\uC790\uAC00 \uBCF4\uC5EC\uC694 (\uD0A4\uBCF4\uB4DC: \u2190 \u2192).${z?" \uC810\uC120 \uC55E\uC740 \uC11C\uBC84\uAC00 5\uBD84\uB9C8\uB2E4 \uC801\uAE30 \uC804\uC774\uB77C, \uB0A8\uC544 \uC788\uB294 \uC811\uC18D \uAE30\uB85D(\uB4E4\uC5B4\uC628 \uB54C \xB7 \uB9C8\uC9C0\uB9C9 \uC18C\uC2DD)\uC73C\uB85C \uACC4\uC0B0\uD588\uC5B4\uC694.":""}`}),M,U),e("div",{class:"card"},e("h2",{text:"\uD558\uB8E8 \uC911 \uC2DC\uAC04\uB300\uBCC4 (\uD55C\uAD6D \uC2DC\uAC01)"}),e("p",{class:"muted",text:`${$} \uB3D9\uC548 \uC2DC\uAC04\uB300\uB9C8\uB2E4 \uAC00\uC7A5 \uB9CE\uC558\uB358 \uB3D9\uC2DC\uC811\uC18D\uC744 \uB0A0\uB9C8\uB2E4 \uBAA8\uC544 \uD3C9\uADE0 \uB0B8 \uAC12\uC774\uC5D0\uC694.${W.h>=0?` \uAC00\uC7A5 \uBD90\uBE44\uB294 \uB54C\uB294 ${W.h}\uC2DC ~ ${W.h+1}\uC2DC\uC608\uC694.`:""}`}),j,h),e("div",{class:"card"},e("h2",{text:"\uB0A0\uC9DC\uBCC4 \uCD5C\uACE0"}),w([{t:"\uB0A0\uC9DC",f:i=>V(i.day)},{t:"\uCD5C\uACE0",num:1,f:i=>e("span",{},e("i",{class:"bar",style:`width:${Math.round(i.v/D*90)}px`}),String(i.v))},{t:"\uCD5C\uACE0\uC600\uB358 \uB54C",f:i=>i.v?r?St(i.at):`${Q(i.at).h}\uC2DC`:""},{t:"\uD3C9\uADE0",num:1,f:i=>J(i.sl?i.sum/i.sl:0)},{t:"\uD568\uAED8 \uBCF4\uAE30 \uCD5C\uACE0",num:1,f:i=>i.live>=0?i.live:""}],y))]),qt(M,f,{label:`${C} \uADF8\uB798\uD504 \xB7 ${$} \xB7 \uCD5C\uACE0 ${a.top?`${a.top.n}\uBA85 (${S(a.top.t)})`:"0\uBA85"}. \uD654\uC0B4\uD45C \uD0A4\uB85C \uC2DC\uAC04\uC744 \uC62E\uACA8 \uBCFC \uC218 \uC788\uC5B4\uC694.`,ref:a.recorded&&a.start<a.recorded?{t:a.recorded,text:"\uC5EC\uAE30\uBD80\uD130 5\uBD84\uB9C8\uB2E4 \uAE30\uB85D"}:null,ticks:(i,d)=>{let u=[],p=r?108e5:864e5;for(let E=jt(i);E<=d;E+=p){let _=Q(E);u.push({t:E,text:_.h===0?`${_.mo}/${_.d}`:`${_.h}\uC2DC`})}return u},tip:i=>[e("div",{},e("span",{class:"k"}),e("b",{text:`${i.v}\uBA85`}),e("span",{class:"m",text:r?" \uC811\uC18D \uC911":" \uADF8 \uC2DC\uAC04 \uCD5C\uACE0"})),e("div",{class:"m",text:H(i.t)}),r?null:e("div",{text:`\uD3C9\uADE0 ${J(i.avg)}\uBA85`}),i.live>=0?e("div",{text:`\uD568\uAED8 \uBCF4\uAE30 ${i.live}\uBA85`}):null,i.calc?e("div",{class:"m",text:"\uC811\uC18D \uAE30\uB85D\uC73C\uB85C \uACC4\uC0B0"}):null].filter(Boolean)}),Kt(j,m,{label:`\uD558\uB8E8 \uC911 \uC2DC\uAC04\uB300\uBCC4 \uB3D9\uC2DC\uC811\uC18D \uADF8\uB798\uD504 (0\uC2DC ~ 23\uC2DC)${W.h>=0?` \xB7 \uAC00\uC7A5 \uBD90\uBE44\uB294 \uB54C ${W.h}\uC2DC`:""}. \uD654\uC0B4\uD45C \uD0A4\uB85C \uC2DC\uAC04\uB300\uB97C \uC62E\uACA8 \uBCFC \uC218 \uC788\uC5B4\uC694.`,fmt:i=>`${J(i)}\uBA85`})}async function Qt(){let s=await B(`/admin/coupons?days=${T}`);if(s.status===404)return Bt("\u{1F39F}\uFE0F \uCFE0\uD3F0 \uD604\uD669\uC740");if(R(s))return;let a=s.j,t=a.presets.map(n=>({...n,c:Xt.get(n.pid)||{}})),r=(n,m)=>n.reduce((h,y)=>h+(+m(y)||0),0),l=T===1?"\uC624\uB298":`\uCD5C\uADFC ${T}\uC77C`,o=t.filter(n=>n.on&&n.todayOn),v=o.filter(n=>n.perDay),x=o.length-v.length,I=r(v,n=>Math.max(0,n.perDay-n.today)),c=n=>n.c.where==="street"?"\uAE38\uAC70\uB9AC":n.c.where==="drink"?"\uAE38\uAC70\uB9AC (\uB79C\uB364)":n.c.where==="surprise"?"\uAE5C\uC9DD":"",f=n=>n<72||n%24?`${n}\uC2DC\uAC04`:`${n/24}\uC77C`,$=n=>n.on?n.todayOn?n.perDay&&n.today>=n.perDay?["full","\uC624\uB298 \uB2E4 \uB098\uAC10"]:["ok","\uB098\uC624\uB294 \uC911"]:["",`\uC624\uB298 \uC27C (${(n.wd||[]).map(m=>ot[m]).join("\xB7")}\uB9CC)`]:["","\uAEBC\uC9D0"],g=r(a.uses,n=>n.n),b=r(a.uses,n=>n.beta);t.sort((n,m)=>m.today-n.today||m.span-n.span||m.ever-n.ever);let L=[];for(let n=a.day;n>=a.from;n-=864e5)L.push(n);let H=new Map(a.daily.map(n=>[n.day,n])),G=Math.max(1,...a.daily.map(n=>n.n)),M=new Map;for(let n of t){let m=M.get(n.shop)||{shop:n.shop,name:n.c.name||n.shop,n:0,today:0,span:0,uses:0,beta:0};m.n++,m.today+=n.today,m.span+=n.span,M.set(n.shop,m)}let j=[];for(let n of a.uses){let m=M.get(n.store);m?(m.uses+=n.n,m.beta+=n.beta||0):j.push(n)}let z=[...M.values()].sort((n,m)=>m.span-n.span||m.uses-n.uses),C=r(t,n=>n.today),U=r(t,n=>n.span);N([e("div",{class:"card"},e("h2",{text:`\u{1F39F}\uFE0F \uCFE0\uD3F0 \uD604\uD669 \xB7 ${l}`}),e("p",{class:"muted",text:"\uCFE0\uD3F0 \uD558\uB8E8\uB294 \uC624\uC804 9\uC2DC(\uD55C\uAD6D \uC2DC\uAC01)\uC5D0 \uC2DC\uC791\uD574\uC694 \u2013 \uD558\uB8E8 \uC218\uB7C9\uB3C4 \uADF8\uB54C \uB2E4\uC2DC \uCC44\uC6CC\uC838\uC694. \u300C\uB098\uAC04\u300D\uC740 \uC190\uB2D8\uC774 \uAC8C\uC784\uC5D0\uC11C \uBC1B\uC544 \uAC04 \uC218(\uBC1C\uD589), \u300C\uC0AC\uC6A9 \uCC98\uB9AC\u300D\uB294 \uB9E4\uC7A5\uC5D0\uC11C \uC9C1\uC6D0\uC774 \u300C\uBC00\uC5B4\uC11C \uC0AC\uC6A9 \uC644\uB8CC\u300D\uB97C \uBBFC \uC218\uC608\uC694."}),e("div",{class:"tiles"},A(P(C),"\uC624\uB298 \uB098\uAC04 \uCFE0\uD3F0 (\uC624\uC804 9\uC2DC\uBD80\uD130)"),T>1?A(P(U),`${l} \uB098\uAC04 \uCFE0\uD3F0`):null,A(P(I),`\uC624\uB298 \uB0A8\uC740 \uCFE0\uD3F0 (\uC218\uB7C9 \uC788\uB294 ${v.length}\uC885${x?` \xB7 \uC81C\uD55C \uC5C6\uB294 ${x}\uC885 \uBE7C\uACE0`:""})`),A(`${o.length}\uC885`,`\uC624\uB298 \uB098\uC624\uB294 \uCFE0\uD3F0 (\uC804\uCCB4 ${t.length}\uC885 \xB7 \uAE38\uAC70\uB9AC ${t.filter(n=>n.c.where==="street"||n.c.where==="drink").length} \xB7 \uAE5C\uC9DD ${t.filter(n=>n.c.where==="surprise").length})`),A(P(g),`${l} \uC0AC\uC6A9 \uCC98\uB9AC${b?` (\uADF8\uC911 \uBCA0\uD0C0 ${b})`:""} \xB7 \uC804\uCCB4 ${P(a.usesAll.n)}`),A(`${a.gifts.taken||0}/${a.gifts.sent||0}`,"\u{1F381} \uC120\uBB3C\uB85C \uBCF4\uB0B8 \u300C\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80\u300D (\uBC1B\uC74C/\uBCF4\uB0C4)"))),e("div",{class:"card"},e("h2",{text:"\uCFE0\uD3F0\uBCC4"}),e("p",{class:"muted",text:"\uB9C9\uB300\uB294 \uC624\uB298 \uD558\uB8E8 \uC218\uB7C9 \uC911 \uB098\uAC04 \uB9CC\uD07C\uC774\uC5D0\uC694 (\uC81C\uD55C \uC5C6\uB294 \uCFE0\uD3F0\uC740 \uB9C9\uB300 \uC5C6\uC774 \uC7A5\uC218\uB9CC). \u300C\uBC1B\uC740 \uAE30\uAE30\u300D\uB294 \uAE30\uAC04 \uB3D9\uC548 \uADF8 \uCFE0\uD3F0\uC744 \uBC1B\uC740 \uAE30\uAE30 \uC218\uC608\uC694."}),w([{t:"\uCFE0\uD3F0",f:n=>`${n.c.icon||"\u{1F39F}\uFE0F"} ${n.c.name||n.shop}`},{t:"\uB098\uC624\uB294 \uACF3",f:c},{t:"\uD61C\uD0DD",wrap:1,f:n=>n.c.benefit||n.c.line1||n.pid},{t:"\uC624\uB298",num:1,f:n=>n.perDay?e("span",{},e("span",{class:"meter",role:"img","aria-label":`\uC624\uB298 ${n.perDay}\uC7A5 \uC911 ${n.today}\uC7A5`},e("i",{style:`width:${Math.min(100,Math.round(n.today/n.perDay*100))}%`})),`${n.today} / ${n.perDay}`):e("span",{},String(n.today),e("span",{class:"muted",text:" (\uC81C\uD55C \uC5C6\uC74C)"}))},{t:"\uC0C1\uD0DC",f:n=>{let[m,h]=$(n);return e("span",{class:`kind ${m}`,text:h})}},...T>1?[{t:l,num:1,f:n=>n.span}]:[],{t:"\uBC1B\uC740 \uAE30\uAE30",num:1,f:n=>n.devs},{t:"\uC804\uCCB4",num:1,f:n=>n.ever},{t:"\uC4F8 \uC218 \uC788\uB294 \uC2DC\uAC04",f:n=>f(n.hours)},{t:"\uCC98\uC74C \uB098\uAC04 \uB0A0",f:n=>n.first?V(n.first):""},{t:"\uB9C8\uC9C0\uB9C9\uC73C\uB85C \uBC1B\uC740 \uB54C",f:n=>S(n.last)}],t)),e("div",{class:"card"},e("h2",{text:"\uCFE0\uD3F0 \uD558\uB8E8\uBCC4 \uB098\uAC04 \uCFE0\uD3F0"}),w([{t:"\uCFE0\uD3F0 \uD558\uB8E8 (\uC624\uC804 9\uC2DC\uBD80\uD130)",f:n=>V(n)},{t:"\uB098\uAC04 \uCFE0\uD3F0",num:1,f:n=>{let m=(H.get(n)||{}).n||0;return e("span",{},e("i",{class:"bar",style:`width:${Math.round(m/G*90)}px`}),String(m))}},{t:"\uB098\uAC04 \uCFE0\uD3F0 \uC885\uB958",num:1,f:n=>(H.get(n)||{}).kinds||0}],L)),e("div",{class:"card"},e("h2",{text:`\uAC00\uAC8C\uBCC4 \xB7 ${l}`}),w([{t:"\uAC00\uAC8C",f:n=>n.name},{t:"\uCFE0\uD3F0 \uC885\uB958",num:1,f:n=>n.n},{t:"\uC624\uB298 \uB098\uAC10",num:1,f:n=>n.today},...T>1?[{t:`${l} \uB098\uAC10`,num:1,f:n=>n.span}]:[],{t:"\uC0AC\uC6A9 \uCC98\uB9AC",num:1,f:n=>n.uses?`${n.uses}${n.beta?` (\uBCA0\uD0C0 ${n.beta})`:""}`:""},{t:"\uC0AC\uC6A9 \uBE44\uC728",num:1,f:n=>n.span?`${Math.round(n.uses/n.span*100)}%`:""}],z),j.length?e("p",{class:"muted",text:`\uC815\uD574\uC9C4 \uCFE0\uD3F0 \uBC16\uC758 \uC0AC\uC6A9 \uCC98\uB9AC: ${j.map(n=>`${n.shop||n.store||"?"} ${n.n}`).join(" \xB7 ")}`}):null,e("p",{class:"muted small",text:"\uC0AC\uC6A9 \uBE44\uC728\uC740 \uAC19\uC740 \uAE30\uAC04\uC5D0 \uB098\uAC04 \uCFE0\uD3F0\uC5D0 \uACAC\uC900 \uC0AC\uC6A9 \uCC98\uB9AC\uC608\uC694 (\uC774\uC804\uC5D0 \uBC1B\uC740 \uCFE0\uD3F0\uC744 \uC4F0\uBA74 100%\uB97C \uB118\uC744 \uC218 \uC788\uC5B4\uC694)."})),a.former.length?e("div",{class:"card"},e("h2",{text:"\uC9C0\uAE08\uC740 \uC5C6\uB294 \uCFE0\uD3F0 (\uC608\uC804\uC5D0 \uB098\uAC04 \uAC83)"}),w([{t:"\uCFE0\uD3F0 \uC544\uC774\uB514",f:n=>n.pid},{t:"\uC804\uCCB4",num:1,f:n=>n.ever},{t:"\uCC98\uC74C \uB098\uAC04 \uB0A0",f:n=>V(n.first)},{t:"\uB9C8\uC9C0\uB9C9\uC73C\uB85C \uBC1B\uC740 \uB54C",f:n=>S(n.last)}],a.former)):null,e("p",{class:"muted",text:`\uC0AC\uC7A5\uB2D8\uC774 \uC9C1\uC811 \uB9CC\uB4DC\uB294 \uCFE0\uD3F0: ${a.owner.on?"\uCF1C\uC838 \uC788\uC74C":"\uAEBC\uC838 \uC788\uC74C"}${a.owner.n?` (\uC9C0\uAE08\uAE4C\uC9C0 \uB9CC\uB4E0 \uCFE0\uD3F0 ${a.owner.n}\uAC1C \xB7 \uBC1B\uC544 \uAC04 \uC218 ${P(a.owner.given)})`:""}. \uCFE0\uD3F0\uC744 \uC8FC\uC9C0 \uC54A\uB294 \uAC00\uAC8C ${a.off.length}\uACF3\uC740 \uBAA9\uB85D\uC5D0 \uC5C6\uC5B4\uC694. \u{1F381} \uC120\uBB3C\uB85C \uBCF4\uB0B8 \u300C\uAC8C\uC784 \uCFE0\uD3F0 \uC804\uBD80\u300D\uB294 \uB098\uAC04 \uC218\uC5D0 \uB4E4\uC5B4\uAC00\uC9C0 \uC54A\uC544\uC694.`})])}var Vt={stats:Ot,conc:Yt,visits:zt,crashes:Tt,reports:Ut,wishes:Wt,coupons:Qt,uses:Gt,gift:Ht};async function O(){if(!ut){tt.replaceChildren(e("div",{class:"card warn"},e("p",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84 \uC8FC\uC18C\uAC00 \uC5C6\uC5B4\uC694 (login-config.js)."})));return}if(!Z){let s=null;try{s=await(await fetch(`${ut}/health`,{cache:"no-store"})).json()}catch{s=null}if(!s){tt.replaceChildren(e("div",{class:"card warn"},e("p",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uC54A\uC544\uC694. \uC7A0\uC2DC \uB4A4 \uC0C8\uB85C \uACE0\uCE68\uD574 \uC8FC\uC138\uC694."})));return}if(s.admin===void 0){tt.replaceChildren(e("div",{class:"card warn"},e("p",{text:"\uB85C\uADF8\uC778 \uC11C\uBC84\uAC00 \uC544\uC9C1 \uC608\uC804 \uBC84\uC804\uC774\uC5D0\uC694. \uC0C8 \uBC84\uC804(v5.5)\uC758 worker.js \uB85C \uB2E4\uC2DC \uC62C\uB9AC\uBA74 \uAD00\uB9AC\uC790 \uD654\uBA74\uC744 \uC4F8 \uC218 \uC788\uC5B4\uC694."})));return}Et(s);return}await Vt[q]()}O()})();</script>
 </body>
 </html>
