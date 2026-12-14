@@ -124,7 +124,8 @@ details.tv summary{cursor:pointer;font-size:13px;color:var(--ink-2);min-height:3
     "career: 🎖️ 신분과 전직. citizenEvery는 빵 시민의 웨이팅 알림·도둑 제보 몇 번마다 기본 쿠폰을 줄지, thiefEvery·policeEvery·doctorEvery는 빵 훔치기 성공·검거·진료 몇 번마다 직업 전용 쿠폰을 줄지, heistSec은 빵 도둑이 버텨야 하는 시간(초, 기본 300초=5분)이자 빵 경찰이 도둑을 잡아야 하는 시간, policeCount는 빵 도둑일 때 순찰하는 경찰 수입니다. citizen·thief·police·doctor 아래에서 쿠폰 이름(title)·혜택(benefit)·큰 글씨(big)를 바꿀 수 있어요.",
     "treasure: 🎫 (1.1 · 1213r) 보물찾기 골든 티켓 – 딱 한 장(total)뿐인 쿠폰입니다. from(한국 시각) 부터 spot 자리(찾기 어려운 구석 골목)에 숨겨져 있고, 가까이 가야 보입니다. 누군가 먼저 찾으면 더는 나오지 않습니다. 로그인 서버(worker.js의 PRESETS)가 한 장만 세니 함께 고치고 서버를 다시 올리세요. spot은 자리를 바로 읽히지 않게 적은 글자입니다(tools/tests/treasure1213r.cjs 의 spotOf로 만듭니다).",
     "revoked: 거둬들인 쿠폰 id 목록(1.1 · 1214c). 이 id의 쿠폰은 게임을 열면 쿠폰함에서 지워지고, 로그인 기록(서버 쿠폰함)에서도 다시 들어오지 않아요. 첫 골든 티켓 treasure-jeongdong은 실수로 나가서 거둬들이고, 같은 자리 · 같은 내용의 treasure-jeongdong-2를 12월 14일 11시부터 다시 숨겨요(로그인 서버 worker.js의 PRESETS · REVOKED_PIDS와 같아야 해요).",
-    "treasure.noticeEvery: true면(1.1 · 1214d) 보물찾기 공지 창이 게임을 열 때마다 떠요(날짜 notice · 하루 한 번과 상관없이, noticeFrom 뒤부터). (1214g) 골든 티켓을 누가 찾은 뒤(서버 남은 수 0)에도 · 내가 가지고 있어도 떠요 – 그때는 「보물찾기 이벤트 · 골든 티켓이 주인을 찾았어요」(내가 가졌으면 「골든 티켓을 찾았어요!」) 마감 안내로 바뀌어요. false거나 없으면 notice의 날에 기기마다 하루 한 번이에요."
+    "treasure.noticeEvery: true면(1.1 · 1214d) 보물찾기 공지 창이 게임을 열 때마다 떠요(날짜 notice · 하루 한 번과 상관없이, noticeFrom 뒤부터). (1214g) 골든 티켓을 누가 찾은 뒤(서버 남은 수 0)에도 · 내가 가지고 있어도 떠요 – 그때는 「보물찾기 이벤트 · 골든 티켓이 주인을 찾았어요」(내가 가졌으면 「골든 티켓을 찾았어요!」) 마감 안내로 바뀌어요. false거나 없으면 notice의 날에 기기마다 하루 한 번이에요.",
+    "treasure (1.1 · 1214h): 12월 15일 골든 티켓은 스테이온달 평일 숙박권(treasure-stayondal-1 · 딱 한 장 · 11시부터 · 유효기간 1개월 = 720시간)이에요. 자리는 12월 14일 자리(스테이온달 남서쪽 틈)와 다른 대흥동 가운데의 좁은 막다른 골목이에요. 12월 14일 골든 티켓(treasure-jeongdong-2)을 받은 분의 쿠폰은 쿠폰함에 그대로 남아요(로그인 서버 worker.js의 PRESETS에도 그대로 둬요). 공지 창은 숨기기 전에는 「⏰ 내일 11시에 숨겨져요」처럼 날짜를 알려 주고, 「티켓에 닿으면 … (유효기간 ○)」의 기간은 validHours로 써요."
   ],
   "program": "원도심 빵지순례 메타버스 notice: 그날(한국 날짜) 들어온 기기에 한 번 「🎫 보물찾기 시작!」 공지 창을 띄워요 (1214a) · noticeFrom: 그 시각부터 (그 전에 들어와 있던 사람도 그 시각이 되면 떠요).",
   "betaNote": "",
@@ -772,31 +773,86 @@ details.tv summary{cursor:pointer;font-size:13px;color:var(--ink-2);min-height:3
       ],
       "perDay": 20,
       "validHours": 48
+    },
+    {
+      "id": "bc-mokhwa",
+      "shop": "bc-mokhwa",
+      "name": "목화제과",
+      "where": "street",
+      "big": "FREE",
+      "line1": "랜덤디저트 증정",
+      "icon": "🥧",
+      "benefit": "2만원 이상 구입 시 랜덤디저트 1개 증정",
+      "terms": [
+        "2만원 이상 구입 시 랜덤디저트 1개 증정",
+        "단, 품절 시 이용 불가",
+        "유효기간 7일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": null,
+      "validHours": 168
+    },
+    {
+      "id": "bc-bbanggrae-1",
+      "shop": "bc-bbanggrae",
+      "name": "빵그래",
+      "where": "street",
+      "big": "FREE",
+      "line1": "에그타르트 증정",
+      "icon": "🥧",
+      "benefit": "15,000원 이상 구매 시 에그타르트 1개 증정",
+      "terms": [
+        "15,000원 이상 구매 시 에그타르트 1개 증정",
+        "유효기간 5일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 120
+    },
+    {
+      "id": "bc-bbanggrae-2",
+      "shop": "bc-bbanggrae",
+      "name": "빵그래",
+      "where": "street",
+      "big": "FREE",
+      "line1": "블루베리 크림치즈 스콘 증정",
+      "icon": "🫐",
+      "benefit": "20,000원 이상 구매 시 블루베리 크림치즈 스콘 1개 증정",
+      "terms": [
+        "20,000원 이상 구매 시 블루베리 크림치즈 스콘 1개 증정",
+        "유효기간 5일",
+        "계산할 때 직원에게 이 쿠폰 화면을 보여 주세요"
+      ],
+      "perDay": 30,
+      "validHours": 120
     }
   ],
   "treasure": {
-    "id": "treasure-jeongdong-2",
-    "shop": "bc-jeongdong",
-    "name": "정동문화사(본점)",
+    "id": "treasure-stayondal-1",
+    "shop": "stayondal",
+    "name": "스테이온달",
     "where": "treasure",
-    "big": "PASS",
-    "line1": "노 웨이팅 프리패스",
+    "big": "STAY",
+    "line1": "평일 숙박권",
     "icon": "🎫",
-    "benefit": "노 웨이팅 프리패스(픽업주문, 주말 사용가능)",
+    "benefit": "스테이온달 평일 숙박권",
     "terms": [
-      "노 웨이팅 프리패스(픽업주문, 주말 사용가능)",
-      "픽업시간: 오픈 30분전부터 오후5시",
-      "당첨되신분은 이쪽으로 연락 주세요: sunproof@naver.com",
-      "유효기간: 일주일 (발급 후 7일)"
+      "스테이온달 평일 숙박권",
+      "단, 예약 마감인 경우 사용 불가",
+      "일주일 전 예약 필수",
+      "예약은 이쪽으로 연락 주세요: sunproof@naver.com",
+      "유효기간: 1개월 (발급 후 30일)"
     ],
     "perDay": 1,
     "total": 1,
-    "validHours": 168,
-    "from": "2026-12-14T11:00:00+09:00",
-    "notice": ["2026-12-14"],
-    "noticeFrom": "2026-12-14T11:00:00+09:00",
+    "validHours": 720,
+    "from": "2026-12-15T11:00:00+09:00",
+    "notice": [
+      "2026-12-15"
+    ],
+    "noticeFrom": "2026-12-14T12:00:00+09:00",
     "noticeEvery": true,
-    "spot": "dFjL5EDL34SM5IzW"
+    "spot": "=0lMxwyMy0yW"
   },
   "revoked": ["treasure-jeongdong"],
   "off": [
