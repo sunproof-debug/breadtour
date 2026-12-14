@@ -137,7 +137,8 @@ a{color:inherit}
     "betaNote: 모든 쿠폰 아래에 유효기간 대신 보여 주는 안내 문구입니다. \"\"(빈 값)이면 유효기간이 나옵니다.",
     "off: 사장님이 직접 만드는 쿠폰(지금은 로그인 서버에서 꺼져 있음)을 막는 가게 목록입니다. 로그인 서버(worker.js의 COUPON_OFF)에도 같은 목록이 있습니다.",
     "quiz: ⭕❌ 우리들공원 빵콘서트장 OX 퀴즈(30분마다)에서 한 판에 couponAt(5)문제 이상 맞히면 주는 쿠폰입니다.",
-    "career: 🎖️ 신분과 전직. citizenEvery는 빵 시민의 웨이팅 알림·도둑 제보 몇 번마다 기본 쿠폰을 줄지, thiefEvery·policeEvery·doctorEvery는 빵 훔치기 성공·검거·진료 몇 번마다 직업 전용 쿠폰을 줄지, heistSec은 빵 도둑이 버텨야 하는 시간(초, 기본 300초=5분)이자 빵 경찰이 도둑을 잡아야 하는 시간, policeCount는 빵 도둑일 때 순찰하는 경찰 수입니다. citizen·thief·police·doctor 아래에서 쿠폰 이름(title)·혜택(benefit)·큰 글씨(big)를 바꿀 수 있어요."
+    "career: 🎖️ 신분과 전직. citizenEvery는 빵 시민의 웨이팅 알림·도둑 제보 몇 번마다 기본 쿠폰을 줄지, thiefEvery·policeEvery·doctorEvery는 빵 훔치기 성공·검거·진료 몇 번마다 직업 전용 쿠폰을 줄지, heistSec은 빵 도둑이 버텨야 하는 시간(초, 기본 300초=5분)이자 빵 경찰이 도둑을 잡아야 하는 시간, policeCount는 빵 도둑일 때 순찰하는 경찰 수입니다. citizen·thief·police·doctor 아래에서 쿠폰 이름(title)·혜택(benefit)·큰 글씨(big)를 바꿀 수 있어요.",
+    "treasure: 🎫 (1.1 · 1213r) 보물찾기 골든 티켓 – 딱 한 장(total)뿐인 쿠폰입니다. from(한국 시각) 부터 spot 자리(찾기 어려운 구석 골목)에 숨겨져 있고, 가까이 가야 보입니다. 누군가 먼저 찾으면 더는 나오지 않습니다. 로그인 서버(worker.js의 PRESETS)가 한 장만 세니 함께 고치고 서버를 다시 올리세요. spot은 자리를 바로 읽히지 않게 적은 글자입니다(tools/tests/treasure1213r.cjs 의 spotOf로 만듭니다)."
   ],
   "program": "원도심 빵지순례 메타버스",
   "betaNote": "",
@@ -787,6 +788,27 @@ a{color:inherit}
       "validHours": 48
     }
   ],
+  "treasure": {
+    "id": "treasure-jeongdong",
+    "shop": "bc-jeongdong",
+    "name": "정동문화사(본점)",
+    "where": "treasure",
+    "big": "PASS",
+    "line1": "노 웨이팅 프리패스",
+    "icon": "🎫",
+    "benefit": "노 웨이팅 프리패스(픽업주문, 주말 사용가능)",
+    "terms": [
+      "노 웨이팅 프리패스(픽업주문, 주말 사용가능)",
+      "픽업시간: 오픈 30분전부터 오후5시",
+      "당첨되신분은 이쪽으로 연락 주세요: sunproof@naver.com",
+      "유효기간: 일주일 (발급 후 7일)"
+    ],
+    "perDay": 1,
+    "total": 1,
+    "validHours": 168,
+    "from": "2026-12-14T10:00:00+09:00",
+    "spot": "dFjL5EDL34SM5IzW"
+  },
   "off": [
     "oshouse",
     "sijoo",
